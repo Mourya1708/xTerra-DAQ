@@ -1,0 +1,10 @@
+scenario,channel,rate_C_per_s,max_abs_reported_minus_probe_C,rms_C,max_abs_reported_minus_medium_C,range_switches,probe_T_at_switch_C,frames_not_reported,settle_time_to_0p4C_s,res_pp_after_settling_C,pass
+slow ramp 0.5 degC/s,CH1  -20 -> 200 degC,0.5,0.308843,0.0736472,5.30634,1,49.9,1,25.42,0.17154,1
+slow ramp 0.5 degC/s,CH2  200 -> -20 degC,0.5,0.273765,0.113536,5.10435,1,39.4,1,22.79,0.0107526,1
+slow ramp 0.5 degC/s,CH3  static 85 degC,0.5,0.014027,0.00585443,0.014027,0,-,0,0,0.0118507,1
+fast ramp 5 degC/s,CH1  -20 -> 200 degC,5,0.272764,0.0831881,49.4729,1,49.9,1,47.51,0.115894,1
+fast ramp 5 degC/s,CH2  200 -> -20 degC,5,0.268713,0.114977,49.2293,1,39.4,1,45.64,0.00934119,1
+fast ramp 5 degC/s,CH3  static 85 degC,5,0.0135588,0.00582541,0.0135588,0,-,0,0,0.0103747,1
+step (probe moved between baths),CH1  -20 -> 200 degC,Inf,0.338244,0.0853175,219.811,1,50.0,1,63.66,0.14918,1
+step (probe moved between baths),CH2  200 -> -20 degC,Inf,0.196829,0.120555,219.883,1,39.4,1,60.57,0.0127526,1
+step (probe moved between baths),CH3  static 85 degC,Inf,0.01372,0.00573101,0.01372,0,-,0,0,0.0155524,1

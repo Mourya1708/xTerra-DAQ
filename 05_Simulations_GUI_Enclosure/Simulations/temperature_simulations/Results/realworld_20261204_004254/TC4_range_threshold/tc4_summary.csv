@@ -1,0 +1,4 @@
+channel,range_changes,ideal_changes,min_time_between_changes_s,switch_R_error_pct,frames_held,max_abs_reported_minus_probe_C,pass
+CH1 dwelling at the 5.4 kOhm threshold (39.50 degC) with +-0.4 degC wobble,1,1,Inf,0.10662,1,0.100989,1
+CH2 dwelling at the 3.6 kOhm threshold (49.81 degC) with +-0.4 degC wobble,0,0,Inf,0,0,0.160617,1
+CH3 triangle 35 <-> 60 degC at 0.2 degC/s (crosses both thresholds),4,4,99.25,0.0990051,4,0.0679881,1

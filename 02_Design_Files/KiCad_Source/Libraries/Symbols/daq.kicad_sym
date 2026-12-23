@@ -1,0 +1,460 @@
+(kicad_symbol_lib (version 20220914) (generator kgen)
+(symbol "BAV199" (pin_numbers hide) (pin_names (offset 0) hide) (in_bom yes) (on_board yes) (property "Reference" "D" (at 2.54 1.27 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "BAV199" (at 2.54 -1.27 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAV199.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Low-leakage series diode pair, pin1 A(D1) pin2 K(D2) pin3 common" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "BAV199_0_1" (polyline (pts (xy 0 -5.08) (xy 0 5.08)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -1.27 -3.81) (xy 1.27 -3.81) (xy 0 -1.27) (xy -1.27 -3.81)) (stroke (width 0.254) (type default)) (fill (type outline))) (polyline (pts (xy -1.27 -1.27) (xy 1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -1.27 1.27) (xy 1.27 1.27) (xy 0 3.81) (xy -1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type outline))) (polyline (pts (xy -1.27 3.81) (xy 1.27 3.81)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -2.54 0) (xy 0 0)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 0 0) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline)))) (symbol "BAV199_1_1" (pin passive line (at 0 -7.62 90) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 7.62 270) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 0 0) (length 2.54) (name "COM" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))))
+(symbol "XFMR_CT_CT" (pin_names (offset 0.5) hide) (in_bom yes) (on_board yes) (property "Reference" "T" (at 0 7.62 0) (effects (font (size 1.27 1.27)))) (property "Value" "XFMR_CT_CT" (at 0 -7.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Push-pull transformer, centre-tapped primary and secondary" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "XFMR_CT_CT_0_1" (arc (start -2.54 5.08) (mid -1.27 3.81) (end -2.54 2.54) (stroke (width 0.254) (type default)) (fill (type none))) (arc (start 2.54 2.54) (mid 1.27 3.81) (end 2.54 5.08) (stroke (width 0.254) (type default)) (fill (type none))) (arc (start -2.54 2.54) (mid -1.27 1.27) (end -2.54 0) (stroke (width 0.254) (type default)) (fill (type none))) (arc (start 2.54 0) (mid 1.27 1.27) (end 2.54 2.54) (stroke (width 0.254) (type default)) (fill (type none))) (arc (start -2.54 0) (mid -1.27 -1.27) (end -2.54 -2.54) (stroke (width 0.254) (type default)) (fill (type none))) (arc (start 2.54 -2.54) (mid 1.27 -1.27) (end 2.54 0) (stroke (width 0.254) (type default)) (fill (type none))) (arc (start -2.54 -2.54) (mid -1.27 -3.81) (end -2.54 -5.08) (stroke (width 0.254) (type default)) (fill (type none))) (arc (start 2.54 -5.08) (mid 1.27 -3.81) (end 2.54 -2.54) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -0.508 5.08) (xy -0.508 -5.08)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.508 5.08) (xy 0.508 -5.08)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "XFMR_CT_CT_1_1" (pin passive line (at -5.08 5.08 0) (length 2.54) (name "PA" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 0 0) (length 2.54) (name "PCT" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -5.08 0) (length 2.54) (name "PB" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 5.08 180) (length 2.54) (name "SA" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "SCT" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -5.08 180) (length 2.54) (name "SB" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))))
+(symbol "GND_SENSE" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "#PWR" (at 0 -6.35 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "GND_SENSE" (at 0 -3.81 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "global power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Power net GND_SENSE" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "GND_SENSE_0_1" (polyline (pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "GND_SENSE_1_1" (pin power_in line (at 0 0 270) (length 0) hide (name "GND_SENSE" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))))
+(symbol "GND_USB" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "#PWR" (at 0 -6.35 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "GND_USB" (at 0 -3.81 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "global power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Power net GND_USB" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "GND_USB_0_1" (polyline (pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "GND_USB_1_1" (pin power_in line (at 0 0 270) (length 0) hide (name "GND_USB" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))))
+(symbol "BAT-" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "#PWR" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "BAT-" (at 0 -3.302 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 -1.27 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 -1.27 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "global ground" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Power net BAT-" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "BAT-_0_1" (polyline (pts (xy 0 -1.27) (xy 0 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -1.016 -1.27) (xy -1.27 -2.032) (xy -1.27 -2.032)) (stroke (width 0.2032) (type default)) (fill (type none))) (polyline (pts (xy -0.508 -1.27) (xy -0.762 -2.032) (xy -0.762 -2.032)) (stroke (width 0.2032) (type default)) (fill (type none))) (polyline (pts (xy 0 -1.27) (xy -0.254 -2.032) (xy -0.254 -2.032)) (stroke (width 0.2032) (type default)) (fill (type none))) (polyline (pts (xy 0.508 -1.27) (xy 0.254 -2.032) (xy 0.254 -2.032)) (stroke (width 0.2032) (type default)) (fill (type none))) (polyline (pts (xy 1.016 -1.27) (xy -1.016 -1.27) (xy -1.016 -1.27)) (stroke (width 0.2032) (type default)) (fill (type none))) (polyline (pts (xy 1.016 -1.27) (xy 0.762 -2.032) (xy 0.762 -2.032) (xy 0.762 -2.032)) (stroke (width 0.2032) (type default)) (fill (type none)))) (symbol "BAT-_1_1" (pin power_in line (at 0 0 270) (length 0) hide (name "BAT-" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))))
+(symbol "+5V_ISO" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "+5V_ISO" (at 0 3.556 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "global power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Power net +5V_ISO" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "+5V_ISO_0_1" (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "+5V_ISO_1_1" (pin power_in line (at 0 0 90) (length 0) hide (name "+5V_ISO" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))))
+(symbol "+1V8_ISO" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "+1V8_ISO" (at 0 3.556 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "global power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Power net +1V8_ISO" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "+1V8_ISO_0_1" (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "+1V8_ISO_1_1" (pin power_in line (at 0 0 90) (length 0) hide (name "+1V8_ISO" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))))
+(symbol "+5V_USB" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "+5V_USB" (at 0 3.556 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "global power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Power net +5V_USB" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "+5V_USB_0_1" (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "+5V_USB_1_1" (pin power_in line (at 0 0 90) (length 0) hide (name "+5V_USB" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))))
+(symbol "+3V3_MCU" (power) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "+3V3_MCU" (at 0 3.556 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "global power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Power net +3V3_MCU" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "+3V3_MCU_0_1" (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "+3V3_MCU_1_1" (pin power_in line (at 0 0 90) (length 0) hide (name "+3V3_MCU" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))))
+(symbol "ADA4945-1" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at -15.24 13.97 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Value" "ADA4945-1" (at -15.24 -13.97 0) (effects (font (size 1.27 1.27)) (justify left top))) (property "Footprint" "Package_CSP:LFCSP-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ada4945-1.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Fully differential ADC driver, LFCSP-16; EP to -VS" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "ADA4945-1_0_1" (rectangle (start -15.24 12.7) (end 15.24 -12.7) (stroke (width 0.254) (type default)) (fill (type background))) ) (symbol "ADA4945-1_1_1" (pin input line (at -17.78 5.08 0) (length 2.54) (name "+IN" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 0 0) (length 2.54) (name "VOCM" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 -5.08 0) (length 2.54) (name "-IN" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 7.62 180) (length 2.54) (name "-FB" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 2.54 180) (length 2.54) (name "-OUT" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 -2.54 180) (length 2.54) (name "+OUT" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 -7.62 180) (length 2.54) (name "+FB" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin power_in line (at -7.62 15.24 270) (length 2.54) (name "+VS" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin passive line (at -7.62 15.24 270) (length 2.54) (name "+VS" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin input line (at -2.54 15.24 270) (length 2.54) (name "MODE" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin input line (at 2.54 15.24 270) (length 2.54) (name "+VCLAMP" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin input line (at 7.62 15.24 270) (length 2.54) (name "~{DISABLE}" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))) (pin power_in line (at -5.08 -15.24 90) (length 2.54) (name "-VS" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -15.24 90) (length 2.54) (name "-VS" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -15.24 90) (length 2.54) (name "EP" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27))))) (pin input line (at 0 -15.24 90) (length 2.54) (name "-VCLAMP" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27))))) (pin power_in line (at 5.08 -15.24 90) (length 2.54) (name "DGND" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27)))))))
+(symbol "AD4630-20" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at -15.24 29.21 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Value" "AD4630-20" (at -15.24 -29.21 0) (effects (font (size 1.27 1.27)) (justify left top))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ad4630-20_ad4632-20.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "20-bit 2 MSPS dual simultaneous SAR ADC, 64-ball CSP_BGA 7x7 mm 0.8 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "AD4630-20_0_1" (rectangle (start -15.24 27.94) (end 15.24 -27.94) (stroke (width 0.254) (type default)) (fill (type background))) ) (symbol "AD4630-20_1_1" (pin input line (at -17.78 20.32 0) (length 2.54) (name "IN0+" (effects (font (size 1.27 1.27)))) (number "B1" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 15.24 0) (length 2.54) (name "IN0-" (effects (font (size 1.27 1.27)))) (number "C1" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 7.62 0) (length 2.54) (name "IN1+" (effects (font (size 1.27 1.27)))) (number "F1" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 2.54 0) (length 2.54) (name "IN1-" (effects (font (size 1.27 1.27)))) (number "G1" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 -5.08 0) (length 2.54) (name "REFIN" (effects (font (size 1.27 1.27)))) (number "A2" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 -15.24 0) (length 2.54) (name "CNV" (effects (font (size 1.27 1.27)))) (number "A6" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 -20.32 0) (length 2.54) (name "~{RST}" (effects (font (size 1.27 1.27)))) (number "A7" (effects (font (size 1.27 1.27))))) (pin input line (at 17.78 20.32 180) (length 2.54) (name "~{CS}" (effects (font (size 1.27 1.27)))) (number "H5" (effects (font (size 1.27 1.27))))) (pin input line (at 17.78 15.24 180) (length 2.54) (name "SCK" (effects (font (size 1.27 1.27)))) (number "H7" (effects (font (size 1.27 1.27))))) (pin input line (at 17.78 10.16 180) (length 2.54) (name "SDI" (effects (font (size 1.27 1.27)))) (number "H6" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 2.54 180) (length 2.54) (name "SDO0" (effects (font (size 1.27 1.27)))) (number "D8" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 -2.54 180) (length 2.54) (name "SDO4" (effects (font (size 1.27 1.27)))) (number "F8" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 -7.62 180) (length 2.54) (name "BUSY_SCKOUT" (effects (font (size 1.27 1.27)))) (number "E8" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 -12.7 180) (length 2.54) (name "SDO1" (effects (font (size 1.27 1.27)))) (number "C8" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 -15.24 180) (length 2.54) (name "SDO2" (effects (font (size 1.27 1.27)))) (number "D7" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 -17.78 180) (length 2.54) (name "SDO3" (effects (font (size 1.27 1.27)))) (number "C7" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 -20.32 180) (length 2.54) (name "SDO5" (effects (font (size 1.27 1.27)))) (number "G8" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 -22.86 180) (length 2.54) (name "SDO6" (effects (font (size 1.27 1.27)))) (number "F7" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 -25.4 180) (length 2.54) (name "SDO7" (effects (font (size 1.27 1.27)))) (number "G7" (effects (font (size 1.27 1.27))))) (pin passive line (at -17.78 -7.62 0) (length 2.54) (name "REF" (effects (font (size 1.27 1.27)))) (number "D2" (effects (font (size 1.27 1.27))))) (pin passive line (at -17.78 -7.62 0) (length 2.54) (name "REF" (effects (font (size 1.27 1.27)))) (number "D3" (effects (font (size 1.27 1.27))))) (pin passive line (at -17.78 -7.62 0) (length 2.54) (name "REF" (effects (font (size 1.27 1.27)))) (number "E2" (effects (font (size 1.27 1.27))))) (pin passive line (at -17.78 -7.62 0) (length 2.54) (name "REF" (effects (font (size 1.27 1.27)))) (number "E3" (effects (font (size 1.27 1.27))))) (pin power_in line (at -10.16 30.48 270) (length 2.54) (name "VDD_5V" (effects (font (size 1.27 1.27)))) (number "A3" (effects (font (size 1.27 1.27))))) (pin passive line (at -10.16 30.48 270) (length 2.54) (name "VDD_5V" (effects (font (size 1.27 1.27)))) (number "B3" (effects (font (size 1.27 1.27))))) (pin power_in line (at 2.54 30.48 270) (length 2.54) (name "VDD_1.8V" (effects (font (size 1.27 1.27)))) (number "G3" (effects (font (size 1.27 1.27))))) (pin passive line (at 2.54 30.48 270) (length 2.54) (name "VDD_1.8V" (effects (font (size 1.27 1.27)))) (number "H3" (effects (font (size 1.27 1.27))))) (pin power_in line (at 10.16 30.48 270) (length 2.54) (name "VIO" (effects (font (size 1.27 1.27)))) (number "A8" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 30.48 270) (length 2.54) (name "VIO" (effects (font (size 1.27 1.27)))) (number "B8" (effects (font (size 1.27 1.27))))) (pin power_in line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "A1" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "A4" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "A5" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "B2" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "B4" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "B5" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "C2" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "C3" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "C4" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "C5" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "D1" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "D4" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "D5" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "E1" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "E4" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "E5" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "F2" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "F3" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "F4" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "F5" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "G2" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "G4" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "G5" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "H1" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "H2" (effects (font (size 1.27 1.27))))) (pin passive line (at -5.08 -30.48 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "H4" (effects (font (size 1.27 1.27))))) (pin power_in line (at 5.08 -30.48 90) (length 2.54) (name "IOGND" (effects (font (size 1.27 1.27)))) (number "B6" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -30.48 90) (length 2.54) (name "IOGND" (effects (font (size 1.27 1.27)))) (number "B7" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -30.48 90) (length 2.54) (name "IOGND" (effects (font (size 1.27 1.27)))) (number "C6" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -30.48 90) (length 2.54) (name "IOGND" (effects (font (size 1.27 1.27)))) (number "D6" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -30.48 90) (length 2.54) (name "IOGND" (effects (font (size 1.27 1.27)))) (number "E6" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -30.48 90) (length 2.54) (name "IOGND" (effects (font (size 1.27 1.27)))) (number "E7" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -30.48 90) (length 2.54) (name "IOGND" (effects (font (size 1.27 1.27)))) (number "F6" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -30.48 90) (length 2.54) (name "IOGND" (effects (font (size 1.27 1.27)))) (number "G6" (effects (font (size 1.27 1.27))))) (pin passive line (at 5.08 -30.48 90) (length 2.54) (name "IOGND" (effects (font (size 1.27 1.27)))) (number "H8" (effects (font (size 1.27 1.27)))))))
+(symbol "ISO6041" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at -15.24 13.97 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Value" "ISO6041" (at -15.24 -13.97 0) (effects (font (size 1.27 1.27)) (justify left top))) (property "Footprint" "Package_SO:SSOP-16_3.9x4.9mm_P0.635mm" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/iso6041.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Quad digital isolator, 3 forward (A-C) / 1 reverse (D); side 1 = pins 1-8" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "ISO6041_0_1" (rectangle (start -15.24 12.7) (end 15.24 -12.7) (stroke (width 0.254) (type default)) (fill (type background))) ) (symbol "ISO6041_1_1" (pin input line (at -17.78 10.16 0) (length 2.54) (name "INA" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 5.08 0) (length 2.54) (name "INB" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 0 0) (length 2.54) (name "INC" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin output line (at -17.78 -5.08 0) (length 2.54) (name "OUTD" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin input line (at -17.78 -10.16 0) (length 2.54) (name "EN1" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 10.16 180) (length 2.54) (name "OUTA" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 5.08 180) (length 2.54) (name "OUTB" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27))))) (pin output line (at 17.78 0 180) (length 2.54) (name "OUTC" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))) (pin input line (at 17.78 -5.08 180) (length 2.54) (name "IND" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27))))) (pin input line (at 17.78 -10.16 180) (length 2.54) (name "EN2" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin power_in line (at -10.16 15.24 270) (length 2.54) (name "VCC1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin power_in line (at 10.16 15.24 270) (length 2.54) (name "VCC2" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27))))) (pin power_in line (at -10.16 -15.24 90) (length 2.54) (name "GND1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -10.16 -15.24 90) (length 2.54) (name "GND1" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin power_in line (at 10.16 -15.24 90) (length 2.54) (name "GND2" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 -15.24 90) (length 2.54) (name "GND2" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27)))))))
+(symbol "XO_4PIN" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "Y" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Value" "XO_4PIN" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top))) (property "Footprint" "Oscillator:Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "CMOS crystal oscillator, 4-pad" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "XO_4PIN_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background))) ) (symbol "XO_4PIN_1_1" (pin input line (at -10.16 0 0) (length 2.54) (name "OE" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin output line (at 10.16 0 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin power_in line (at 0 7.62 270) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin power_in line (at 0 -7.62 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))))
+	(symbol "GND"
+		(power)
+		(pin_names
+			(offset 0))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "Power net GND"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0)
+					(xy 0 -1.27)
+					(xy 1.27 -1.27)
+					(xy 0 -2.54)
+					(xy -1.27 -1.27)
+					(xy 0 -1.27))
+				(stroke
+					(width 0)
+					(type default))
+				(fill
+					(type none))))
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0) hide
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)))))))
+	(symbol "+5V"
+		(power)
+		(pin_names
+			(offset 0))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Value" "+5V"
+			(at 0 3.556 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "Power net +5V"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "+5V_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27)
+					(xy 0 2.54))
+				(stroke
+					(width 0)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy 0 0)
+					(xy 0 2.54))
+				(stroke
+					(width 0)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy 0 2.54)
+					(xy 0.762 1.27))
+				(stroke
+					(width 0)
+					(type default))
+				(fill
+					(type none))))
+		(symbol "+5V_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0) hide
+				(name "+5V"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)))))))
+	(symbol "+3V3"
+		(power)
+		(pin_names
+			(offset 0))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Value" "+3V3"
+			(at 0 3.556 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "Power net +3V3"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "+3V3_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27)
+					(xy 0 2.54))
+				(stroke
+					(width 0)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy 0 0)
+					(xy 0 2.54))
+				(stroke
+					(width 0)
+					(type default))
+				(fill
+					(type none)))
+			(polyline
+				(pts
+					(xy 0 2.54)
+					(xy 0.762 1.27))
+				(stroke
+					(width 0)
+					(type default))
+				(fill
+					(type none))))
+		(symbol "+3V3_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0) hide
+				(name "+3V3"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)))))))
+	(symbol "TMP05"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -10.16 8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Value" "TMP05"
+			(at -10.16 -8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/TMP05_06.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "PWM-output temperature sensor, +-1 C, SOT-23-5"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "TMP05_0_1"
+			(rectangle
+				(start -10.16 7.62)
+				(end 10.16 -7.62)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "TMP05_1_1"
+			(pin input line
+				(at -12.7 2.54 0)
+				(length 2.54)
+				(name "CONV/IN"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin input line
+				(at -12.7 -2.54 0)
+				(length 2.54)
+				(name "FUNC"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin output line
+				(at 12.7 0 180)
+				(length 2.54)
+				(name "OUT"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin power_in line
+				(at 0 10.16 270)
+				(length 2.54)
+				(name "VDD"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin power_in line
+				(at 0 -10.16 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)))))))
+	(symbol "ISO7810"
+		(pin_names
+			(offset 0.762))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -10.16 8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left bottom)))
+		(property "Value" "ISO7810"
+			(at -10.16 -8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27))
+				(justify left top)))
+		(property "Footprint" "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/iso7810.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(property "ki_description" "Single-channel reinforced digital isolator, wide SOIC-16 (DW)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)) hide))
+		(symbol "ISO7810_0_1"
+			(rectangle
+				(start -10.16 7.62)
+				(end 10.16 -7.62)
+				(stroke
+					(width 0.254)
+					(type default))
+				(fill
+					(type background))))
+		(symbol "ISO7810_1_1"
+			(pin input line
+				(at -12.7 0 0)
+				(length 2.54)
+				(name "IN"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin output line
+				(at 12.7 0 180)
+				(length 2.54)
+				(name "OUT"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin power_in line
+				(at -5.08 10.16 270)
+				(length 2.54)
+				(name "VCC1"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin power_in line
+				(at 5.08 10.16 270)
+				(length 2.54)
+				(name "VCC2"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin power_in line
+				(at -5.08 -10.16 90)
+				(length 2.54)
+				(name "GND1"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin passive line
+				(at -5.08 -10.16 90)
+				(length 2.54)
+				(name "GND1"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin power_in line
+				(at 5.08 -10.16 90)
+				(length 2.54)
+				(name "GND2"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)))))
+			(pin passive line
+				(at 5.08 -10.16 90)
+				(length 2.54)
+				(name "GND2"
+					(effects
+						(font
+							(size 1.27 1.27))))
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)))))))
+
+(symbol "PBV_Kelvin" (pin_numbers hide) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "R" (at -4.445 0 90) (effects (font (size 1.27 1.27)))) (property "Value" "PBV_Kelvin" (at -2.54 0 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Custom:Isabellenhuette_PBV_THT_I-U-U-I_P5.08-7.62-5.08mm_Vertical" (at -1.778 0 90) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "R res shunt resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Shunt resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "R_*Shunt*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "PBV_Kelvin_0_1" (rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0 -2.54) (xy 1.27 -2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 1.27 2.54) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "PBV_Kelvin_1_1" (pin passive line (at 0 5.08 270) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 2.54 180) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 -2.54 180) (length 2.54) (name "3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -5.08 90) (length 2.54) (name "4" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))))
+(symbol "SolderJumper_Bridged" (pin_numbers hide) (pin_names (offset 0) hide) (in_bom no) (on_board yes) (property "Reference" "JP" (at 2.54 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "SolderJumper_Bridged" (at -2.54 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Solder jumper, 2 pads, bridged by a cuttable trace" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "SolderJumper_Bridged_0_1" (rectangle (start -1.016 1.27) (end 1.016 0.508) (stroke (width 0) (type default)) (fill (type outline))) (rectangle (start -1.016 -0.508) (end 1.016 -1.27) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 0 0.508) (xy 0 -0.508)) (stroke (width 0.508) (type default)) (fill (type none)))) (symbol "SolderJumper_Bridged_1_1" (pin passive line (at 0 3.81 270) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 2.54) (name "B" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))))
+(symbol "SolderJumper_Open" (pin_numbers hide) (pin_names (offset 0) hide) (in_bom no) (on_board yes) (property "Reference" "JP" (at 2.54 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "SolderJumper_Open" (at -2.54 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Solder jumper, 2 pads, open" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "SolderJumper_Open_0_1" (rectangle (start -1.016 1.27) (end 1.016 0.508) (stroke (width 0) (type default)) (fill (type outline))) (rectangle (start -1.016 -0.508) (end 1.016 -1.27) (stroke (width 0) (type default)) (fill (type outline)))) (symbol "SolderJumper_Open_1_1" (pin passive line (at 0 3.81 270) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 2.54) (name "B" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))))
+)

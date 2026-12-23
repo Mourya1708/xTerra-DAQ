@@ -1,0 +1,72 @@
+# =====================================================================
+#  Thermistor front end - every parameter lives here.
+#  Used by therm_run.py.
+#
+#  Kinds of value:
+#    SPEC        thermistor front-end firmware specification / schematic
+#    PS          problem statement
+#    DS          STM32H7R3x8 datasheet DS14360, Table 103 (single ended, after calibration)
+#    ASSUMPTION  our estimate - replace with a datasheet or bench number
+# =====================================================================
+
+sim:
+  seed: 1
+  boards: 200                 # Monte Carlo boards for the accuracy check
+
+channels: 25                  # PS: bank A CH1-CH13 (ADC1), bank B CH14-CH25 (ADC2)
+range_c: [-20.0, 200.0]       # PS
+resolution_target_c: 0.2     # Tighter end of the specified 0.2-0.5 C range
+
+# --- probe: only used to turn resistance into temperature ---------------
+probe:
+  r25_ohm: 10000.0            # ASSUMPTION: B3950 10 k NTC (PS example probe family)
+  beta: 3950.0                # the same Beta is used to read it back, so model error is excluded
+
+# --- Thermistor Front End - Firmware Change Specification, p. 3: slot timing --------------------------
+frame:
+  slots: 16
+  slot_us: 625.0
+  settle_us: 100.0            # SPEC
+  exc_off_us: 600.0           # SPEC: excitation off at 600 us -> duty 6.0 %
+  conversions: 1280           # SPEC: per ADC per slot
+  hw_oversampling: 16         # SPEC: 80 results of 16 by DMA
+
+adc:                          # STM32H7R3 internal ADC, SPEC settings
+  bits: 12
+  clock_hz: 64.0e6            # SPEC
+  sample_cycles: 12.5         # SPEC
+  conv_cycles: 12.5           # 12-bit successive approximation
+  vref_v: 3.3                 # SPEC: VREF+ = 3V3_A = divider excitation
+  noise_lsb_rms: 0.46         # DS: SNR 70 dB typ -> 4096 / (2 sqrt 2) / 10^(70/20) LSB rms
+  inl_bow_lsb: 6.5            # DS: INL max +/-6.5 LSB (typ +/-2), modelled as a smooth bow, random per board
+  inl_ripple_lsb: 0.5         # ASSUMPTION: fine INL pattern the 33-point table cannot follow (not in DS)
+  inl_ripple_period_codes: 256
+  offset_lsb: 5.5             # DS: offset error max +/-5.5 LSB (typ +/-3)
+  gain_err_pct: 0.27          # DS: gain error max +/-11 LSB = 0.27 % of 4096 (typ +/-3.5 LSB)
+  drift_offset_lsb: 1.0       # ASSUMPTION: +/- after commissioning (warm-up, ageing)
+  drift_gain_pct: 0.05        # ASSUMPTION: +/- after commissioning
+
+# --- dividers (SPEC schematic) ------------------------------------------
+divider:
+  r1l_ohm: 2000.0             # SPEC: R1L 2.00 k 0.1 %
+  r1h_ohm: 10000.0            # SPEC: R1H 10.0 k 0.1 %
+  switch_ohm: 5.0             # SPEC: "about 5 ohm switch" -> defaults 2005 / 10005
+  switch_tol_ohm: 1.0         # ASSUMPTION
+  tol_pct: 0.1                # SPEC: 0.1 % resistors
+  meter_tol_pct: 0.01         # SPEC: 4-wire meter for measured R1L / R1H / fixture
+  r2_ohm: 4700.0              # SPEC: R2 4.7 k
+  c1_f: 470.0e-12             # SPEC: C1 470 pF C0G
+
+autorange:                    # SPEC
+  up_ohm: 5400.0              # LO -> HI above 5.4 k
+  down_ohm: 3600.0            # HI -> LO below 3.6 k
+
+references:                   # SPEC slot map, all on the low range
+  bank_a: [63.4, 698.0, 93100.0]
+  bank_b: [63.4, 698.0, 3240.0, 93100.0]
+
+linearity_table_points: 33    # SPEC: 2 banks x 33 points in the EEPROM
+
+self_heating:
+  duty: 0.060                 # SPEC: 600 us / 10 ms
+  delta_mw_per_c: 0.9         # SPEC default, still air

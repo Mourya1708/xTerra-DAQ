@@ -1,0 +1,1420 @@
+{
+  "scheduling": [
+    {
+      "mhz": 150.0,
+      "traffic": "realistic",
+      "mode": "host",
+      "cpu_pct": 14.093404055064166,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 82.21329618743334,
+          "mean_response_us": 68.2408008964464,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 6.660302167493112
+        },
+        "can": {
+          "jobs": 192,
+          "worst_response_us": 82.61926163158351,
+          "mean_response_us": 8.727715075346936,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 0.193486915482141
+        },
+        "eth": {
+          "jobs": 2581,
+          "worst_response_us": 84.84089503210667,
+          "mean_response_us": 8.722330109770075,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 3.32199539756921
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 96.86490474786203,
+          "mean_response_us": 16.22470526370206,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 2.496416500080241
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 104.42625078249668,
+          "mean_response_us": 18.24877792135835,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.1669789071832063
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 101.95826820519338,
+          "mean_response_us": 14.848016724443335,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 1.2467828029234655
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 37.206821664196454,
+          "mean_response_us": 37.206821664196454,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.0074413643328392915
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 4,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 150.0,
+      "traffic": "stress",
+      "mode": "host",
+      "cpu_pct": 21.713803629699324,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 82.21329618743334,
+          "mean_response_us": 68.2408008964464,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 6.660302167493112
+        },
+        "can": {
+          "jobs": 7797,
+          "worst_response_us": 87.0267574545891,
+          "mean_response_us": 7.862466997381275,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 7.78451743715818
+        },
+        "eth": {
+          "jobs": 2576,
+          "worst_response_us": 97.98680239220259,
+          "mean_response_us": 10.396142069072239,
+          "deadline_us": 215.03999999999996,
+          "misses": 0,
+          "cpu_pct": 3.3411778673543773
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 122.2758460622253,
+          "mean_response_us": 18.03191299860044,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 2.506114635361354
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 124.05094972806063,
+          "mean_response_us": 19.82701450242348,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.16638764814820373
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 105.46307730457949,
+          "mean_response_us": 16.347422955061887,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 1.2474247683690425
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 39.39552907465469,
+          "mean_response_us": 39.39552907465469,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.007879105814930938
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 2,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 2,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 4,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 150.0,
+      "traffic": "stress",
+      "mode": "mcu_full",
+      "cpu_pct": 125.33150862534393,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 82.21805064506648,
+          "mean_response_us": 68.50159850532795,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 6.685756014120035
+        },
+        "can": {
+          "jobs": 7795,
+          "worst_response_us": 87.19043477700694,
+          "mean_response_us": 7.684564036940637,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 7.783626220538681
+        },
+        "eth": {
+          "jobs": 2583,
+          "worst_response_us": 93.36579671007095,
+          "mean_response_us": 10.260716305822738,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 3.35396955503802
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 115.73869578634933,
+          "mean_response_us": 18.495624510490764,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 2.505946579460936
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 109.7284755943173,
+          "mean_response_us": 19.948160157046534,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.16663408276392724
+        },
+        "dsp": {
+          "jobs": 488,
+          "worst_response_us": 121791.02347286874,
+          "mean_response_us": 72911.64345535194,
+          "deadline_us": 1024.0,
+          "misses": 488,
+          "cpu_pct": 103.58403696829326
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 620038.4816292175,
+          "mean_response_us": 373296.70751171734,
+          "deadline_us": 625.0,
+          "misses": 799,
+          "cpu_pct": 1.2434494455339677
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 40.44879797560547,
+          "mean_response_us": 40.44879797560547,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.008089759595121095
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 2,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 2,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 5,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 150.0,
+      "traffic": "stress",
+      "mode": "mcu_decimate",
+      "cpu_pct": 43.89737636202947,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 36.15034911630399,
+          "mean_response_us": 30.119379887556654,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 2.939651477025541
+        },
+        "can": {
+          "jobs": 7795,
+          "worst_response_us": 42.4172578961518,
+          "mean_response_us": 5.6475242086530555,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 7.783626220538681
+        },
+        "eth": {
+          "jobs": 2583,
+          "worst_response_us": 47.870708539426985,
+          "mean_response_us": 7.872178867110246,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 3.35396955503802
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 59.11048051970846,
+          "mean_response_us": 15.563171147492676,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 2.505946579460936
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 58.18285712916315,
+          "mean_response_us": 17.17063798714893,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.16663408276392724
+        },
+        "dsp": {
+          "jobs": 488,
+          "worst_response_us": 429.0502170107013,
+          "mean_response_us": 343.01578779814025,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 25.896009242073315
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 435.65803811390634,
+          "mean_response_us": 74.31426692885205,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 1.2434494455339677
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 40.44879797560547,
+          "mean_response_us": 40.44879797560547,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.008089759595121095
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 5,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 200.0,
+      "traffic": "realistic",
+      "mode": "host",
+      "cpu_pct": 10.570053041298182,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 61.65997214058194,
+          "mean_response_us": 51.180600672334826,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 4.995226625619834
+        },
+        "can": {
+          "jobs": 192,
+          "worst_response_us": 49.57835828206525,
+          "mean_response_us": 5.801809805996947,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 0.14511518661160577
+        },
+        "eth": {
+          "jobs": 2581,
+          "worst_response_us": 63.63067127410083,
+          "mean_response_us": 6.0972886981832355,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 2.491496548176907
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 72.64867856093815,
+          "mean_response_us": 11.430221634670014,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 1.8723123750601807
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 74.10393635987056,
+          "mean_response_us": 12.7944896330368,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.12523418038740472
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 69.57504377802515,
+          "mean_response_us": 10.37376617912695,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 0.9350871021925993
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 27.90511624814734,
+          "mean_response_us": 27.90511624814734,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.005581023249629468
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 3,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 200.0,
+      "traffic": "stress",
+      "mode": "host",
+      "cpu_pct": 16.28535272227439,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 61.65997214058194,
+          "mean_response_us": 51.180600672334826,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 4.995226625619834
+        },
+        "can": {
+          "jobs": 7797,
+          "worst_response_us": 65.27006809092795,
+          "mean_response_us": 5.373484365574298,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 5.838388077868635
+        },
+        "eth": {
+          "jobs": 2576,
+          "worst_response_us": 73.49010179408255,
+          "mean_response_us": 7.057475653424069,
+          "deadline_us": 215.03999999999996,
+          "misses": 0,
+          "cpu_pct": 2.505883400515783
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 84.24064223472305,
+          "mean_response_us": 12.38121209577565,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 1.8795859765210154
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 85.57196998409955,
+          "mean_response_us": 13.677891963102567,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.12479073611115278
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 74.80409827315127,
+          "mean_response_us": 11.17033246521534,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 0.9355685762767818
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 29.546646805991017,
+          "mean_response_us": 29.546646805991017,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.005909329361198204
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 2,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 2,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 4,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 200.0,
+      "traffic": "stress",
+      "mode": "mcu_full",
+      "cpu_pct": 93.99863146900738,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 61.66353798381374,
+          "mean_response_us": 51.37619887899614,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 5.014317010590026
+        },
+        "can": {
+          "jobs": 7795,
+          "worst_response_us": 65.3928260827552,
+          "mean_response_us": 5.255213908775208,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 5.837719665404011
+        },
+        "eth": {
+          "jobs": 2583,
+          "worst_response_us": 65.80206776585217,
+          "mean_response_us": 6.940092995435571,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 2.5154771662785147
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 77.26373630040362,
+          "mean_response_us": 12.596539200008584,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 1.8794599345957015
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 77.74347184913432,
+          "mean_response_us": 13.927592632078229,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.12497556207294541
+        },
+        "dsp": {
+          "jobs": 488,
+          "worst_response_us": 1359.318085675132,
+          "mean_response_us": 990.9730769553875,
+          "deadline_us": 1024.0,
+          "misses": 171,
+          "cpu_pct": 77.68802772621994
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 7537.093411621731,
+          "mean_response_us": 1164.7960391682864,
+          "deadline_us": 625.0,
+          "misses": 456,
+          "cpu_pct": 0.932587084150476
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 30.336598481704105,
+          "mean_response_us": 30.336598481704105,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.006067319696340821
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 2,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 2,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 5,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 200.0,
+      "traffic": "stress",
+      "mode": "mcu_decimate",
+      "cpu_pct": 32.92303227152215,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 27.11276183725575,
+          "mean_response_us": 22.58953491566817,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 2.2047386077691553
+        },
+        "can": {
+          "jobs": 7795,
+          "worst_response_us": 31.33416947370682,
+          "mean_response_us": 4.124187832652465,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 5.837719665404011
+        },
+        "eth": {
+          "jobs": 2583,
+          "worst_response_us": 33.127768765073284,
+          "mean_response_us": 5.657107888921158,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 2.5154771662785147
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 44.33286038979523,
+          "mean_response_us": 11.059249998204733,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 1.8794599345957015
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 40.697838366562934,
+          "mean_response_us": 12.345185861990283,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.12497556207294541
+        },
+        "dsp": {
+          "jobs": 488,
+          "worst_response_us": 306.90251532257406,
+          "mean_response_us": 247.31580602722224,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 19.422006931554986
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 299.3005476031596,
+          "mean_response_us": 40.51012555264252,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 0.932587084150476
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 30.336598481704105,
+          "mean_response_us": 30.336598481704105,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.006067319696340821
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 5,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 300.0,
+      "traffic": "realistic",
+      "mode": "host",
+      "cpu_pct": 7.046702027532083,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 41.10664809373055,
+          "mean_response_us": 34.12040044822288,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 3.330151083746556
+        },
+        "can": {
+          "jobs": 192,
+          "worst_response_us": 33.05223885471942,
+          "mean_response_us": 3.670399031007293,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 0.0967434577410705
+        },
+        "eth": {
+          "jobs": 2581,
+          "worst_response_us": 42.42044751603946,
+          "mean_response_us": 3.791405764175948,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 1.660997698784605
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 45.82975087591423,
+          "mean_response_us": 7.110783559666834,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 1.2482082500401206
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 49.402624239913706,
+          "mean_response_us": 7.985100726346877,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.08348945359160315
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 46.0522990176071,
+          "mean_response_us": 6.456931704745647,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 0.6233914014617328
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 18.603410832098227,
+          "mean_response_us": 18.603410832098227,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.0037206821664196458
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 3,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 300.0,
+      "traffic": "stress",
+      "mode": "host",
+      "cpu_pct": 10.856901814849662,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 41.10664809373055,
+          "mean_response_us": 34.12040044822288,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 3.330151083746556
+        },
+        "can": {
+          "jobs": 7797,
+          "worst_response_us": 43.51337872729455,
+          "mean_response_us": 3.221896165976923,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 3.89225871857909
+        },
+        "eth": {
+          "jobs": 2576,
+          "worst_response_us": 48.918506624529016,
+          "mean_response_us": 4.156976429118339,
+          "deadline_us": 215.03999999999996,
+          "misses": 0,
+          "cpu_pct": 1.6705889336771886
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 49.06243413280165,
+          "mean_response_us": 7.5247414974869,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 1.253057317680677
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 51.99763548990877,
+          "mean_response_us": 8.358499559405201,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.08319382407410186
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 49.01768801268691,
+          "mean_response_us": 6.8175419198460725,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 0.6237123841845212
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 19.697764537327345,
+          "mean_response_us": 19.697764537327345,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.003939552907465469
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 4,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 300.0,
+      "traffic": "stress",
+      "mode": "mcu_full",
+      "cpu_pct": 62.665754312671964,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 41.109025322560996,
+          "mean_response_us": 34.25079925266489,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 3.3428780070600177
+        },
+        "can": {
+          "jobs": 7795,
+          "worst_response_us": 43.563774492605404,
+          "mean_response_us": 3.120242439838398,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 3.8918131102693403
+        },
+        "eth": {
+          "jobs": 2583,
+          "worst_response_us": 43.332189007594394,
+          "mean_response_us": 4.122695891535711,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 1.67698477751901
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 51.50915753365793,
+          "mean_response_us": 7.560156623296906,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 1.252973289730468
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 48.653931645714636,
+          "mean_response_us": 8.313271043094481,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.08331704138196362
+        },
+        "dsp": {
+          "jobs": 488,
+          "worst_response_us": 728.9822379036303,
+          "mean_response_us": 606.899937697676,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 51.79201848414663
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 713.0680261547006,
+          "mean_response_us": 191.19996674009548,
+          "deadline_us": 625.0,
+          "misses": 17,
+          "cpu_pct": 0.6217247227669839
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 20.224398987802736,
+          "mean_response_us": 20.224398987802736,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.0040448797975605475
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 5,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 300.0,
+      "traffic": "stress",
+      "mode": "mcu_decimate",
+      "cpu_pct": 21.948688181014735,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 18.075174558151996,
+          "mean_response_us": 15.059689943778482,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 1.4698257385127704
+        },
+        "can": {
+          "jobs": 7795,
+          "worst_response_us": 20.73955379328085,
+          "mean_response_us": 2.651888487438437,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 3.8918131102693403
+        },
+        "eth": {
+          "jobs": 2583,
+          "worst_response_us": 22.08517917670627,
+          "mean_response_us": 3.60344064767572,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 1.67698477751901
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 26.53090495341459,
+          "mean_response_us": 6.93829578861685,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 1.252973289730468
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 24.64945363472859,
+          "mean_response_us": 7.74083540942126,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.08331704138196362
+        },
+        "dsp": {
+          "jobs": 488,
+          "worst_response_us": 194.68411585559647,
+          "mean_response_us": 158.70288003033326,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 12.948004621036658
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 194.40750809890383,
+          "mean_response_us": 18.92592409453642,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 0.6217247227669839
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 20.224398987802736,
+          "mean_response_us": 20.224398987802736,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.0040448797975605475
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 5,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 600.0,
+      "traffic": "realistic",
+      "mode": "host",
+      "cpu_pct": 3.5233510137660415,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 20.553324046851394,
+          "mean_response_us": 17.060200224111792,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 1.665075541873278
+        },
+        "can": {
+          "jobs": 192,
+          "worst_response_us": 5.598017842056713,
+          "mean_response_us": 1.619367786251126,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 0.04837172887053525
+        },
+        "eth": {
+          "jobs": 2581,
+          "worst_response_us": 19.281905473012007,
+          "mean_response_us": 1.7293008007461879,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 0.8304988493923025
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 22.91487543792936,
+          "mean_response_us": 3.313951526908102,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 0.6241041250200603
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 23.35387665591826,
+          "mean_response_us": 3.7679301242279406,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.04174472679580157
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 21.296024138195424,
+          "mean_response_us": 2.992594640681641,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 0.3116957007308664
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 9.301705416049113,
+          "mean_response_us": 9.301705416049113,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.0018603410832098229
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 3,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 600.0,
+      "traffic": "stress",
+      "mode": "host",
+      "cpu_pct": 5.428450907424831,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 20.553324046851394,
+          "mean_response_us": 17.060200224111792,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 1.665075541873278
+        },
+        "can": {
+          "jobs": 7797,
+          "worst_response_us": 21.223750002241637,
+          "mean_response_us": 1.4268263579468492,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 1.946129359289545
+        },
+        "eth": {
+          "jobs": 2576,
+          "worst_response_us": 22.15791592508065,
+          "mean_response_us": 1.8665529351954642,
+          "deadline_us": 215.03999999999996,
+          "misses": 0,
+          "cpu_pct": 0.8352944668385943
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 21.578237082653384,
+          "mean_response_us": 3.4143860142527855,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 0.6265286588403385
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 21.98434776107261,
+          "mean_response_us": 3.860579083449613,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.04159691203705093
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 23.415082001987386,
+          "mean_response_us": 3.0524727670796072,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 0.3118561920922606
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 9.848882268663672,
+          "mean_response_us": 9.848882268663672,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.0019697764537327344
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 4,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 600.0,
+      "traffic": "stress",
+      "mode": "mcu_full",
+      "cpu_pct": 31.332877156335982,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 20.554512661252744,
+          "mean_response_us": 17.125399626331788,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 1.6714390035300088
+        },
+        "can": {
+          "jobs": 7795,
+          "worst_response_us": 21.781887246274945,
+          "mean_response_us": 1.4062162033219903,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 1.9459065551346701
+        },
+        "eth": {
+          "jobs": 2583,
+          "worst_response_us": 20.591833903016443,
+          "mean_response_us": 1.8688840767961838,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 0.838492388759505
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 22.564639151290145,
+          "mean_response_us": 3.4131750905043634,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 0.626486644865234
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 23.04523912322054,
+          "mean_response_us": 3.8638674181238715,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.04165852069098181
+        },
+        "dsp": {
+          "jobs": 488,
+          "worst_response_us": 351.1261447590175,
+          "mean_response_us": 292.5706370432096,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 25.896009242073315
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 344.7804732068238,
+          "mean_response_us": 45.62328393520734,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 0.31086236138349194
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 10.112199493901368,
+          "mean_response_us": 10.112199493901368,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.0020224398987802737
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 5,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "mhz": 600.0,
+      "traffic": "stress",
+      "mode": "mcu_decimate",
+      "cpu_pct": 10.974344090507369,
+      "sources": {
+        "vi": {
+          "jobs": 488,
+          "worst_response_us": 9.037587279103754,
+          "mean_response_us": 7.529844971889692,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 0.7349128692563852
+        },
+        "can": {
+          "jobs": 7795,
+          "worst_response_us": 10.36977689661267,
+          "mean_response_us": 1.289915408922174,
+          "deadline_us": 569.8000000000001,
+          "misses": 0,
+          "cpu_pct": 1.9459065551346701
+        },
+        "eth": {
+          "jobs": 2583,
+          "worst_response_us": 9.759867683534207,
+          "mean_response_us": 1.7241516305504807,
+          "deadline_us": 215.04,
+          "misses": 0,
+          "cpu_pct": 0.838492388759505
+        },
+        "usb": {
+          "jobs": 1000,
+          "worst_response_us": 11.844126845461656,
+          "mean_response_us": 3.2853032929036403,
+          "deadline_us": 500.0,
+          "misses": 0,
+          "cpu_pct": 0.626486644865234
+        },
+        "systick": {
+          "jobs": 500,
+          "worst_response_us": 12.324726817392051,
+          "mean_response_us": 3.712745975184877,
+          "deadline_us": 1000.0,
+          "misses": 0,
+          "cpu_pct": 0.04165852069098181
+        },
+        "dsp": {
+          "jobs": 488,
+          "worst_response_us": 93.84027978975863,
+          "mean_response_us": 76.46714645760575,
+          "deadline_us": 1024.0,
+          "misses": 0,
+          "cpu_pct": 6.474002310518329
+        },
+        "temp": {
+          "jobs": 800,
+          "worst_response_us": 93.3520816028266,
+          "mean_response_us": 5.894687162035798,
+          "deadline_us": 625.0,
+          "misses": 0,
+          "cpu_pct": 0.31086236138349194
+        },
+        "status": {
+          "jobs": 1,
+          "worst_response_us": 10.112199493901368,
+          "mean_response_us": 10.112199493901368,
+          "deadline_us": 1000000.0,
+          "misses": 0,
+          "cpu_pct": 0.0020224398987802737
+        }
+      },
+      "queues": {
+        "can0": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "can1": {
+          "peak": 1,
+          "capacity": 16,
+          "overflow": false
+        },
+        "eth": {
+          "peak": 5,
+          "capacity": 32,
+          "overflow": false
+        }
+      }
+    }
+  ],
+  "timestamps": [
+    {
+      "stream": "Master timer tick",
+      "how": "10 MHz",
+      "error_s": 5e-08
+    },
+    {
+      "stream": "V/I samples",
+      "how": "FRAME edge captured per block; samples placed by index; island-vs-MCU crystal drift across a block",
+      "error_s": 9.727999999999998e-08
+    },
+    {
+      "stream": "CAN frames",
+      "how": "FDCAN hardware stamp at frame end",
+      "error_s": 1e-06
+    },
+    {
+      "stream": "Ethernet frames",
+      "how": "MAC (IEEE 1588) hardware stamp, PTP clock mapped to master",
+      "error_s": 2.5000000000000004e-07
+    },
+    {
+      "stream": "GPIO edges",
+      "how": "timer input capture",
+      "error_s": 1e-07
+    },
+    {
+      "stream": "Thermistors",
+      "how": "scan start + known per-channel offset; value is an average over the oversampling window",
+      "error_s": 0.00025
+    },
+    {
+      "stream": "Board time -> laptop time",
+      "how": "SYNC every 1 s, average of 16",
+      "error_s": 4.706329386826371e-05
+    }
+  ],
+  "rollover": {
+    "reads": 200000,
+    "wrap_period_s": 429.4967296,
+    "naive_errors": 25507,
+    "naive_worst_s": 429.4967296,
+    "safe_errors": 0
+  },
+  "parser": {
+    "median_MBps": 325.956719860908,
+    "trials_MBps": [
+      320.9364774500211,
+      334.46542606096546,
+      319.0689720085399,
+      325.956719860908,
+      341.37075204629633
+    ],
+    "full_stream_MBps": 12.782065242825517,
+    "exact_blocks": 400
+  }
+}

@@ -1,0 +1,141 @@
+# =====================================================================
+#  Worksheet-specific inputs and assumptions. Shared architecture and study
+#  parameters are loaded from the files below before applying CLI overrides.
+#  Units are in the key names. Override without editing, e.g.
+#     python embedded_calcs.py --set mcu.cpu_hz=600e6
+#
+#  Tags:  [Design] our schematic / firmware plan
+#         [Datasheet] vendor figure (document named)
+#         [Assumption] our estimate - replace with a bench number
+#         [Standard] protocol standard   [PS] problem statement
+# =====================================================================
+
+uses:
+  vi_config: vi_config.yaml            # V/I firmware guide and paired DMA study
+  memory_config: psram_config.yaml     # Memory case, XSPI bus, USB and framing
+  firmware_config: fw_config.yaml      # Firmware settings and timing-model assumptions
+  streams_config: can_eth_config.yaml   # V/I, CAN, Ethernet, USB, buffer values
+  thermistor_config: therm_config.yaml  # thermistor front-end values
+
+packet:
+  can_extra_bytes: 5              # [Design] bus 1, id 4  -> CAN packet = 22 + 5 + payload
+  eth_extra_bytes: 2              # [Design] original length 2 -> Ethernet packet = 22 + 2 + captured
+
+mcu:
+  part: STM32H7R3Z8T6
+  cpu_max_hz: 600.0e+6            # [Datasheet] DS14360
+
+# ---------------------------------------------------------------------
+#  AD4630-20 read-out (sensing board -> ISO6041H -> MCU SPI slave)
+# ---------------------------------------------------------------------
+vi_adc:
+  part: AD4630-20
+  lanes_per_channel: 1            # [Design] SDO0 = current, SDO4 = voltage
+  sck_hz: 50.0e+6                 # [Design] SDR, echo-clock mode
+  snr_db: 105.7                   # [Datasheet] AD4630-20, typical
+  cnv_jitter_ps: 1.7              # [Design] island oscillator 16 MHz / 8
+  signal_bw_hz: 200.0e+3          # [PS] current bandwidth ~200 kHz
+  fallback_rate_hz: 1.0e+6        # [Design] output rate; jumper retains 20 bits, averaged output is 32 bits
+vi_timers:                        # [Design] timer recipe, ticks of the V/I timer kernel
+  etr_sync_ticks: 1               # [Assumption] FRAME edge to timer start resynchronisation
+isolator:
+  part: ISO6041H
+  max_data_rate_bps: 200.0e+6     # [Datasheet] TI SLLSFV3
+  plain_spi_max_hz: 25.0e+6       # [Datasheet] round-trip SPI limit at 3.3 V (why echo clock is used)
+  path_min_ns: 10.0               # [Assumption] same path, fastest part / temperature
+  echo_round_trip_typ_ns: 38.0    # [Design] "about 38 ns round trip"
+  output_skew_ns: 2.5             # [Assumption] channel-to-channel skew, check SLLSFV3 tsk(o)
+mcu_spi:
+  setup_available_ns: 7.7
+  hold_available_ns: 4.6
+  setup_target_ns: 2.0  # Handoff target; confirm against the MCU specification.
+  hold_target_ns: 1.0
+  register_sck_max_hz: 10.0e+6    # [Design] SPI1 register access
+vi_frontend:                      # [Design] scaling the firmware applies
+  vref_v: 4.096
+  r_shunt_ohm: 0.001
+  current_gain_v_per_a: 0.01787
+  current_offset_v: 0.0
+  voltage_gain_v_per_v: 0.07056
+  voltage_offset_v: -3.111
+  zero_samples: 65536
+  shunt_tcr_max_ppm_per_c: 75
+  pwrclk_hz: 1.0e+6               # SENSE_PWRCLK; island DC-DC switches at half this
+  shunt_current_a: 90.0           # shunt dissipation check
+
+
+# ---------------------------------------------------------------------
+#  Timebase
+# ---------------------------------------------------------------------
+timebase:
+  max_unextended_read_s: 1.0      # [Design] firmware reads the counter at least every status period
+
+# ---------------------------------------------------------------------
+#  FDCAN bit timing
+# ---------------------------------------------------------------------
+fdcan:
+  kernel_hz: 80.0e+6              # [Design]
+  sample_point_target_pct: 80.0   # [Standard] CiA 601-3 recommendation
+  transceiver_loop_ns: 175.0      # [Assumption] TCAN1044AV loop delay max, check datasheet
+  limits:                         # [Datasheet] RM0477 FDCAN register field ranges
+    nominal: {brp_max: 512, tseg1_max: 256, tseg2_max: 128}
+    data:    {brp_max: 32,  tseg1_max: 32,  tseg2_max: 16}
+
+# ---------------------------------------------------------------------
+#  Ethernet receive descriptors
+# ---------------------------------------------------------------------
+eth_rx:
+  min_wire_bytes: 84              # [Standard] 64 B frame + 20 B preamble/IFG
+
+# ---------------------------------------------------------------------
+#  CPU cost per event at 300 MHz (us). Copies are counted separately at
+#  mcu memcpy speed. All [Assumption] until measured on the board.
+# ---------------------------------------------------------------------
+cpu_cost_us:
+  rtos_tick_hz: 1000.0
+
+# ---------------------------------------------------------------------
+#  Clock tree. HSE crystal frequency is NOT fixed yet: the script tries
+#  each candidate and finds integer PLL dividers for every clock.
+# ---------------------------------------------------------------------
+clocks:
+  hse_candidates_hz: [16.0e+6, 24.0e+6, 25.0e+6]
+  pll_ref_range_hz: [2.0e+6, 16.0e+6]     # [Assumption] check RM0477 PLL input range
+  vco_range_hz: [384.0e+6, 1672.0e+6]     # [Assumption] check RM0477 VCO range
+  needs:                                  # name: target Hz
+    sysclk: 300.0e+6
+    fdcan_kernel: 80.0e+6
+    xspi_kernel: 200.0e+6                 # /2 -> 100 MHz DTR bus
+    adc_kernel: 64.0e+6                   # thermistor ADCs (design)
+  fixed:
+    rmii_ref: {hz: 50.0e+6, from: "ECS 50 MHz oscillator to PHY and MAC"}
+    adc_cnv:  {hz: 2.0e+6,  from: "16 MHz island oscillator / 8 (sensing board)"}
+
+usb_hs:
+  max_packet_bytes: 512           # [Standard] USB 2.0 HS bulk
+  packets_per_microframe: 13      # [Standard] max bulk packets per 125 us
+  microframe_s: 125.0e-6
+
+# ---------------------------------------------------------------------
+#  USB & Isolated Power, p. 3. Each pair is typical / hot.
+power:
+  j1_limit_a: 2.0
+  fan_w: 0.250  # Noctua NF-A4x10 5V maximum; one fan powered on 5V_DAQ
+  module_w: 6.0
+  run_available_w:
+    low_rp: [4.684, 3.884]   # 1.5 A advertised
+    high_rp: [6.000, 5.160]  # 3 A advertised
+  eta_chain: [0.8245, 0.7708]
+  v_host: [5.00, 4.75]
+  r_loop_ohm: [0.195, 0.369]
+  # Published loads and J1 estimates before fan. Boot has a separate hot margin.
+  profiles:
+    - {name: Boot before acquisition, base_w: [0.778, 2.635], j1_a: [0.210, 0.799], boot_high_rp_margin_w: [5.222, 2.652]}
+    - {name: Two CAN receivers with acquisition, base_w: [2.853, 4.654], j1_a: [0.762, 1.513]}
+    - {name: Mandatory, base_w: [3.139, 5.093], j1_a: [0.836, 1.672]}
+    - {name: Mandatory with Ethernet, base_w: [3.476, 5.501], j1_a: [0.924, 1.825]}
+    - {name: Both CAN dominant, base_w: [3.613, 5.382], j1_a: [0.960, 1.780]}
+    - {name: Both CAN dominant with Ethernet, base_w: [3.950, 5.790], j1_a: [1.049, 1.937]}
+    - {name: CAN bus fault, base_w: [4.113, 5.882], j1_a: [1.092, 1.973]}
+    - {name: 400 MHz mandatory, base_w: [3.228, 5.190], j1_a: [0.859, 1.708]}
+    - {name: 400 MHz with Ethernet, base_w: [3.566, 5.598], j1_a: [0.947, 1.862]}

@@ -1,0 +1,9 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "daq") (type "KiCad") (uri "${KIPRJMOD}/../Libraries/Symbols/daq.kicad_sym") (options "") (descr "V/I sensing custom symbols"))
+	(lib (name "xterra_usb_power") (type "KiCad") (uri "${KIPRJMOD}/../Libraries/Symbols/xterra_usb_power.kicad_sym") (options "") (descr "USB power / isolation symbols"))
+	(lib (name "PESD2CANFD24V-T") (type "KiCad") (uri "${KIPRJMOD}/../Libraries/Symbols/PESD2CANFD24V-T.kicad_sym") (options "") (descr ""))
+	(lib (name "APS256XXN-OBR-BG") (type "KiCad") (uri "${KIPRJMOD}/../Libraries/Symbols/APS256XXN-OBR-BG.kicad_sym") (options "") (descr ""))
+	(lib (name "MX25UW25645GXDI00") (type "KiCad") (uri "${KIPRJMOD}/../Libraries/Symbols/MX25UW25645GXDI00.kicad_sym") (options "") (descr ""))
+	(lib (name "HX1188NL") (type "KiCad") (uri "${KIPRJMOD}/../Libraries/Symbols/HX1188NL.kicad_sym") (options "") (descr ""))
+)

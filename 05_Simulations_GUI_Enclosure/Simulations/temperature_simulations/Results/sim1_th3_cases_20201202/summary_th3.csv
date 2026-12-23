@@ -1,0 +1,7 @@
+case,max_abs_err_C,max_abs_err_elec_C,res_pp_C,ENOB_one,ENOB_avg,ENOB_acc_raw,ENOB_acc_cal,bank_fault,pass
+nominal,0.0810,0.1590,0.02102,11.452,16.835,9.615,12.575,0,1
+all_errors_normal,0.3618,0.0715,0.03179,11.385,16.626,9.238,11.916,0,1
+max_error,0.3479,0.1880,0.04823,10.124,16.059,7.557,11.042,0,1
+best_case,0.0259,0.0259,0.04300,11.013,16.043,15.499,14.534,0,1
+spike_good,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,0
+spike_worst,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,0

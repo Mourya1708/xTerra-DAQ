@@ -1,0 +1,6 @@
+fault,expected_flag,flag_in_fault_frame,flag_ok,wrong_values_reported,recovery_frame,neighbour_shift_C,neighbours_ok,pass
+cable cut (10 MOhm), probe at 25 degC,OPEN,1,1,0,1,0.00395152,1,1
+crushed cable (1 Ohm), probe at 25 degC,SHORT,2,1,0,2,0.000945151,1,1
+lead touching +12 V, probe at 85 degC,OPEN,2,1,0,2,0.0069532,1,1
+connector drop-out 1 frame (vibration), 120 degC,OK,NaN,1,0,2,0.0041495,1,1
+20 us transient burst at the ADC pin, 150 degC,SAT,1,1,0,1,0,1,1

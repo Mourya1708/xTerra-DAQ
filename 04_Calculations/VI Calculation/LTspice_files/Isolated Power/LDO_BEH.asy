@@ -1,0 +1,25 @@
+Version 4
+SymbolType BLOCK
+RECTANGLE Normal -64 -48 64 48
+TEXT 0 -24 Center 1 LDO (approx.)
+TEXT -56 -16 Left 1 IN
+TEXT 56 -16 Right 1 OUT
+TEXT -32 36 Center 1 SET
+TEXT 32 36 Center 1 GND
+WINDOW 0 -64 -64 Left 2
+WINDOW 3 -64 64 Left 2
+SYMATTR Prefix X
+SYMATTR Value LDO_BEH
+SYMATTR Description Approximate LT3045/LT3042 (SET-pin LDO). Replace with ADI's LT3045/LT3042 for final runs.
+PIN -80 -16 NONE 8
+PINATTR PinName IN
+PINATTR SpiceOrder 1
+PIN -32 64 NONE 8
+PINATTR PinName SET
+PINATTR SpiceOrder 2
+PIN 80 -16 NONE 8
+PINATTR PinName OUT
+PINATTR SpiceOrder 3
+PIN 32 64 NONE 8
+PINATTR PinName GND
+PINATTR SpiceOrder 4

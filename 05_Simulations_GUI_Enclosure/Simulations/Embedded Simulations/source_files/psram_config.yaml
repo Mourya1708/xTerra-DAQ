@@ -1,0 +1,135 @@
+# =====================================================================
+#  Embedded simulation 1 - data path buffering (on-chip SRAM, PSRAM,
+#  laptop-side queue) vs laptop pauses
+#  ---------------------------------------------------------------------
+#  The selected case uses 32 MiB of APS256XXN PSRAM and a laptop queue.
+#  Each 10 ms thermistor frame carries one reading from each of 25 probes.
+#  Acquisition timing for the fitted thermistors is in therm_config.yaml.
+#
+#  Override without editing, e.g.
+#     python psram_run.py --set usb.long_stall_ms=500 --set can.scenario=stress
+#
+#  Tags:  [Doc] DAQ Simulation Parameters and Methodology   [Design] board or firmware setting
+#         [Datasheet] vendor figure   [Assumption] estimate to verify
+#         [Standard] protocol standard
+# =====================================================================
+
+sim:
+  seed: 1                         # random seed, runs repeat exactly
+  duration_s: 10.0                # [Doc] pipeline.duration_s
+  step_us: 100.0                  # model time step (100 us = 1.2 KB of V/I data)
+
+# ---------------------------------------------------------------------
+#  Packet format  [Doc] 18 B header + 4 B CRC-32 = 22 B per packet
+#  magic 2 | type 1 | flags 1 | sequence 4 | timestamp 8 | length 2 | payload | CRC 4
+# ---------------------------------------------------------------------
+packet:
+  header_bytes: 18                # [Doc]
+  crc_bytes: 4                    # [Doc]
+
+# ---------------------------------------------------------------------
+#  Data sources
+# ---------------------------------------------------------------------
+vi:
+  channels: 2                     # [Doc] V and I, sampled together
+  sample_rate_hz: 2.0e+6          # [Doc] AD4630-20 sample pairs per second
+  sample_bytes: 3                 # [Doc] 20-bit signed sample packed into three bytes
+  block_samples: 2048             # [Doc] sample pairs per packet (1.024 ms)
+
+can:
+  scenario: realistic             # [Doc] realistic = health-check traffic only; stress = random traffic at load_pct
+  stuffing_factor: 1.10           # [Doc] average bit-stuffing overhead
+  arb_bitrate_bps: 1.0e+6         # [Doc] Assumption (PS doesn't say)
+  data_bitrate_bps: 8.0e+6        # [Doc] Design, from the PS
+  packet_extra_bytes: 5           # [Doc] CAN packet = 22 + 5 + payload
+  health_check:
+    buses: 2                      # [Doc]
+    nodes_per_bus: 2              # [Doc]
+    request_hz: 50                # [Doc] per node -> 200 frames/s per bus
+    request_payload_bytes: 8      # [Doc]
+    reply_payload_bytes: 8        # [Doc]
+  stress:                         # [Doc] Assumption, stress scenario only
+    buses:
+      - {load_pct: 60, payload_mix: [{bytes: 8, share_pct: 50}, {bytes: 64, share_pct: 50}]}
+      - {load_pct: 40, payload_mix: [{bytes: 8, share_pct: 70}, {bytes: 32, share_pct: 30}]}
+
+ethernet:
+  enabled: true                   # [Doc] bonus B1
+  link_bps: 100.0e+6              # [Doc] 100BASE-TX
+  wire_overhead_bytes: 20         # [Doc] Standard: preamble + SFD 8 B + inter-frame gap 12 B
+  connection: mirror              # [Doc] mirror (sees everything) or node (ordinary port)
+  node_visible_pct: 5             # [Doc] share an ordinary port sees
+  load_pct: 30                    # [Doc] Assumption
+  frame_mix:                      # [Doc] Assumption
+    - {bytes: 64,   share_pct: 50}
+    - {bytes: 512,  share_pct: 20}
+    - {bytes: 1518, share_pct: 30}
+  snaplen_bytes: 128              # [Doc] bytes kept per frame
+  keep_pct: 100                   # [Doc] share kept after filtering
+  packet_extra_bytes: 2           # [Doc] Ethernet packet = 22 + 2 + captured
+
+thermistor:
+  channels: 25                    # 13 probes on ADC1 and 12 on ADC2
+  frame_period_s: 0.010           # Both banks complete 16 slots of 625 us per frame
+  frame_bytes: 64                 # Same thermal payload on CAN FD and inside the USB packet
+
+status:
+  period_s: 1.0                   # [Doc]
+  payload_bytes: 12               # [Doc] status packet = 22 + 12
+
+# ---------------------------------------------------------------------
+#  USB link and laptop  [Doc]
+# ---------------------------------------------------------------------
+usb:
+  throughput_mb_per_s: 35.0       # [Doc] Assumption, sustained High-Speed bulk (MB = 1e6 B)
+  app_read_mb_per_s: 200.0        # [Doc] Assumption, how fast the app empties its queue after a pause
+  stall_every_s: 2.0              # [Doc] app stalls (OS, antivirus, disk)
+  stall_ms: [5.0, 40.0]           # [Doc]
+  long_stall_ms: 200.0            # [Doc] one long stall ...
+  long_stall_at_s: 5.0            # [Doc] ... at 5 s
+  gap_every_ms: 100.0             # [Doc] USB controller gaps, random spacing: nothing moves at all
+  gap_ms: [0.5, 3.0]              # [Doc]
+
+# ---------------------------------------------------------------------
+#  Shared octal PSRAM bus
+# ---------------------------------------------------------------------
+psram_bus:
+  clock_hz: 100.0e+6              # [Design] XSPI port 1, DTR
+  lanes: 8                        # [Design] octal
+  efficiency_pct: 50              # [Assumption] command + latency cycles, CE# max-low splits, sharing port 1 with flash XIP
+spill_threshold_pct: 25           # [Design] firmware starts moving data to PSRAM above this ring fill
+
+# ---------------------------------------------------------------------
+#  Buffer capacities for the five comparison cases
+# ---------------------------------------------------------------------
+cases:
+  - {name: "1 Baseline",        ring_bytes: 262144, psram_bytes: 0,        host_queue_bytes: 0}
+  - {name: "2 Bigger ring",     ring_bytes: 368640, psram_bytes: 0,        host_queue_bytes: 0}
+  - {name: "3 Laptop queue",    ring_bytes: 368640, psram_bytes: 0,        host_queue_bytes: 4194304}
+  - {name: "4 PSRAM 32 MB",     ring_bytes: 368640, psram_bytes: 33554432, host_queue_bytes: 0}
+  - {name: "5 PSRAM + queue",   ring_bytes: 368640, psram_bytes: 33554432, host_queue_bytes: 4194304}
+recommended_case: "5 PSRAM + queue"   # [Design] what the board + laptop software will actually do
+
+# ---------------------------------------------------------------------
+#  Capture mode  [Doc]
+# ---------------------------------------------------------------------
+capture:
+  trigger_current_a: 100          # [Doc]
+  window_ms: 50                   # [Doc]
+  pretrigger_pct: 20              # [Doc]
+
+# ---------------------------------------------------------------------
+#  Overflow rule  [Doc] shed Ethernet first, then whole V/I blocks; protect CAN, temperature and status
+# ---------------------------------------------------------------------
+drop_order: [eth, vi]
+event_reserve_bytes: 16384  # Firmware plan: CAN and fault/status space within the ring
+
+sweep:
+  stall_ms: [5, 20, 50, 100, 200, 300, 400, 600, 1000, 1500, 2000, 2500, 3000, 4000]
+  psram_efficiency_pct: [5, 10, 15, 20, 30, 50, 75]
+  duration_s: 8.0
+
+pass_criteria:
+  max_vi_loss_bytes: 0            # [Design] no V/I loss in normal operation (recommended case)
+  max_can_loss_bytes: 0           # [Doc] never CAN
+  max_psram_fill_pct: 50          # [Design] 2x margin on the 200 ms stall

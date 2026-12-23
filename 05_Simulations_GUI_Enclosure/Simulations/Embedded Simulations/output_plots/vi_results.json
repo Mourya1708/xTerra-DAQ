@@ -1,0 +1,14 @@
+{
+  "tick_ns": 3.3333333333333335,
+  "burst_ns": 400.0,
+  "cs_start_ns": 13.333333333333334,
+  "sck_start_ns": 26.666666666666668,
+  "rx_nss_start_ns": 0,
+  "burst_end_ns": 426.6666666666667,
+  "select_end_ns": 450.0,
+  "window_ns": 470.6,
+  "arithmetic_remainder_ns": 27.600000000000023,
+  "block_deadline_us": 1024.0,
+  "service_us": 27.413333333333334,
+  "delay_budget_us": 996.5866666666667
+}

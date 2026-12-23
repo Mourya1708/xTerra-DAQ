@@ -1,0 +1,36 @@
+# Firmware settings and timing-model assumptions.
+firmware:
+  window_s: 0.5
+  cost_jitter_pct: 50
+  eth_rx_descriptors: 32  # Configured Ethernet receive ring depth.
+  filter_cutoff_hz: 200000  # Low-pass FIR on the 2 MSPS stream.
+  therm_slot_cycles: 900  # Study assumption: 3 us per paired slot at 300 MHz; measure on target.
+  systick_cycles: 200
+  usb_chunk_cycles: 1500
+  status_cycles: 5000
+  priority: {vi: 0, can: 1, eth: 2, usb: 3, systick: 4, dsp: 5, temp: 6, status: 7}
+  can_rx_fifo_elements: 16
+  vi_filter: host
+  filter_taps: 31
+  filter_cycles_per_tap: 1
+  crc_cycles_per_byte: 0
+timing:
+  reads_per_test: 200000
+  overflow_isr_latency_us: [0, 5]
+  sync_period_s: 1
+  usb_frame_jitter_us: 125
+  sync_average_n: 16
+  can_stamp_to_master_us: 0
+  eth_ptp_to_master_us: 0.1
+# Master timestamp counter and CPU clock sweep.
+clock_study:
+  timer_hz: 10000000  # Configured master timestamp frequency.
+  timer_bits: 32
+  clock_ppm: 20
+  clock_sweep_hz: [150000000, 200000000, 300000000, 600000000]
+  cpu_limit_pct: 50
+isolation:
+  vi_isolated: true
+  vi_isolator: {skew_ns: 1.2}  # Timing sensitivity assumption.
+island_clock_ppm: 25
+parser_frames: 400

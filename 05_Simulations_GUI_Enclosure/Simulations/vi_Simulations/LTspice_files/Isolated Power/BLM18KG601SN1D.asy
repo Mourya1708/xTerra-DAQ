@@ -1,0 +1,17 @@
+Version 4
+SymbolType BLOCK
+RECTANGLE Normal -12 16 12 80
+LINE Normal 0 0 0 16
+LINE Normal 0 80 0 96
+TEXT 16 48 Left 1 FB
+WINDOW 0 20 24 Left 2
+WINDOW 3 20 72 Left 2
+SYMATTR Prefix X
+SYMATTR Value BLM18KG601SN1D
+SYMATTR Description Murata BLM18KG601SN1D ferrite bead 600 ohm at 100 MHz (approximate model)
+PIN 0 0 NONE 8
+PINATTR PinName 1
+PINATTR SpiceOrder 1
+PIN 0 96 NONE 8
+PINATTR PinName 2
+PINATTR SpiceOrder 2

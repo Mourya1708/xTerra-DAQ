@@ -1,0 +1,111 @@
+# xterra_PCB custom design rules, V/I sensing island (Rev G 3rd).
+# Source: "DAQ sensing board Rev F PCB layout rules" + Rev G updates (see PCB_rules_RevG_update.md).
+# KiCad applies the LAST matching rule, so general rules come first and the isolation rule last.
+(version 1)
+
+(rule "HV 100 V nets, outer layers (IPC-2221B B2, 170 V clamp)"
+	(layer outer)
+	(condition "(A.NetName == 'BAT+' || A.NetName == '/V*I Sensing/Voltage sense/VB_IN' || A.NetName == '/V*I Sensing/Voltage sense/V_P1' || A.NetName == '/V*I Sensing/Voltage sense/V_P2' || A.NetName == '/V*I Sensing/Voltage sense/V_P3') && !(B.NetName == 'BAT+' || B.NetName == '/V*I Sensing/Voltage sense/VB_IN' || B.NetName == '/V*I Sensing/Voltage sense/V_P1' || B.NetName == '/V*I Sensing/Voltage sense/V_P2' || B.NetName == '/V*I Sensing/Voltage sense/V_P3')")
+	(constraint clearance (min 1.25mm)))
+
+(rule "HV 100 V nets, inner layers"
+	(layer inner)
+	(condition "(A.NetName == 'BAT+' || A.NetName == '/V*I Sensing/Voltage sense/VB_IN' || A.NetName == '/V*I Sensing/Voltage sense/V_P1' || A.NetName == '/V*I Sensing/Voltage sense/V_P2' || A.NetName == '/V*I Sensing/Voltage sense/V_P3') && !(B.NetName == 'BAT+' || B.NetName == '/V*I Sensing/Voltage sense/VB_IN' || B.NetName == '/V*I Sensing/Voltage sense/V_P1' || B.NetName == '/V*I Sensing/Voltage sense/V_P2' || B.NetName == '/V*I Sensing/Voltage sense/V_P3')")
+	(constraint clearance (min 0.2mm)))
+
+(rule "HV divider string, step to step (<= 25 V per step)"
+	(condition "(A.NetName == 'BAT+' || A.NetName == '/V*I Sensing/Voltage sense/VB_IN' || A.NetName == '/V*I Sensing/Voltage sense/V_P1' || A.NetName == '/V*I Sensing/Voltage sense/V_P2' || A.NetName == '/V*I Sensing/Voltage sense/V_P3') && (B.NetName == 'BAT+' || B.NetName == '/V*I Sensing/Voltage sense/VB_IN' || B.NetName == '/V*I Sensing/Voltage sense/V_P1' || B.NetName == '/V*I Sensing/Voltage sense/V_P2' || B.NetName == '/V*I Sensing/Voltage sense/V_P3' || B.NetName == '/V*I Sensing/Voltage sense/V_TP')")
+	(constraint clearance (min 0.6mm)))
+
+(rule "Power path: 2 mm from board edge"
+	(condition "(A.NetName == 'BAT+' || A.NetName == 'BAT-' || A.NetName == '/V*I Sensing/Current sense/LOAD-')")
+	(constraint edge_clearance (min 2mm)))
+
+(rule "Power path: no thin tracks"
+	(condition "A.Type == 'Track' && (A.NetName == 'BAT+' || A.NetName == 'BAT-' || A.NetName == '/V*I Sensing/Current sense/LOAD-')")
+	(constraint track_width (min 2mm)))
+
+(rule "Power path: stitching vias 0.4 / 0.7 mm"
+	(condition "A.Type == 'Via' && (A.NetName == 'BAT+' || A.NetName == 'BAT-' || A.NetName == '/V*I Sensing/Current sense/LOAD-')")
+	(constraint hole_size (min 0.4mm))
+	(constraint via_diameter (min 0.7mm)))
+
+(rule "Power terminals and shunt current pads: solid zone connection"
+	(condition "A.Type == 'Pad' && (A.memberOfFootprint('J301') || A.memberOfFootprint('J303') || (A.memberOfFootprint('RS301') && (A.Pad_Number == '1' || A.Pad_Number == '4')))")
+	(constraint zone_connection solid))
+
+(rule "Kelvin pair SNS_P / SNS_N"
+	(condition "A.NetName == '/V*I Sensing/Current sense/SNS_P' || A.NetName == '/V*I Sensing/Current sense/SNS_N'")
+	(constraint track_width (min 0.2mm) (opt 0.2mm))
+	(constraint diff_pair_gap (min 0.15mm) (opt 0.2mm) (max 0.25mm))
+	# 15 mm, not 5: the shunt sense pads and R301/R302 are both 7.6 mm apart, so each end needs about 5 mm of fan-out (2026-12-03).
+	(constraint diff_pair_uncoupled (max 15mm))
+	(constraint skew (max 1mm))
+	(constraint length (max 50mm)))
+
+(rule "Echo-clock SPI, island side: matched, short"
+	(condition "A.NetName == 'SDO0_ISO' || A.NetName == 'SDO4_ISO' || A.NetName == 'SCKOUT_ISO'")
+	(constraint skew (max 5mm))
+	(constraint length (max 30mm)))
+
+(rule "Echo-clock SPI, MCU side: matched"
+	(condition "A.NetName == 'SENSE_SDO0' || A.NetName == 'SENSE_SDO4' || A.NetName == 'SENSE_SCKOUT'")
+	(constraint skew (max 5mm))
+	(constraint length (max 100mm)))
+
+(rule "Isolator outputs, island side: under 10 pF"
+	(condition "A.NetName == 'ADC_SCK' || A.NetName == 'ADC_SDI' || A.NetName == 'ADC_CS' || A.NetName == 'ADC_RST' || A.NetName == 'FRAME_ISO'")
+	(constraint length (max 30mm)))
+
+(rule "Sampling clock: CNV and CLK16 short, at most one via"
+	(condition "A.NetName == '/V*I Sensing/ADC reference clock/CNV' || A.NetName == '/V*I Sensing/ADC reference clock/CNV_SRC' || A.NetName == '/V*I Sensing/ADC reference clock/CNV_2M' || A.NetName == '/V*I Sensing/ADC reference clock/CNV_1M' || A.NetName == '/V*I Sensing/ADC reference clock/CLK16' || A.NetName == '/V*I Sensing/ADC reference clock/CLK16_R'")
+	(constraint length (max 15mm))
+	(constraint via_count (max 1)))
+
+# U303 balls A6 (CNV) and D8 (SDO0) are only 2.9 mm apart in the ADC package, so copper that is under U303 on both sides (its balls and fan-out) is exempt (xterra layout, 2026-12-03).
+(rule "Sampling clock: 3 mm from the SPI lines"
+	(condition "!(A.intersectsCourtyard('U303') && B.intersectsCourtyard('U303')) && (A.Type == 'Track' || B.Type == 'Track') && (A.NetName == '/V*I Sensing/ADC reference clock/CNV' || A.NetName == '/V*I Sensing/ADC reference clock/CNV_SRC' || A.NetName == '/V*I Sensing/ADC reference clock/CNV_2M' || A.NetName == '/V*I Sensing/ADC reference clock/CLK16') && (B.NetName == 'ADC_SCK' || B.NetName == 'ADC_SDI' || B.NetName == 'SDO0_ISO' || B.NetName == 'SDO4_ISO' || B.NetName == 'SCKOUT_ISO' || B.NetName == '/V*I Sensing/ADC reference clock/SDO0' || B.NetName == '/V*I Sensing/ADC reference clock/SDO4' || B.NetName == '/V*I Sensing/ADC reference clock/SCKOUT')")
+	(constraint clearance (min 3mm)))
+
+(rule "JLCPCB 2 oz: through-hole pad ring 0.25 mm"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+	(constraint annular_width (min 0.25mm)))
+
+(rule "JLCPCB: pad hole to pad hole 0.45 mm"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Pad_Type == 'Through-hole'")
+	(constraint hole_to_hole (min 0.45mm)))
+
+(rule "JLCPCB: through-hole pad to track 0.28 mm"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Track'")
+	(constraint hole_clearance (min 0.28mm)))
+
+(rule "Fine-pitch power parts: 0.15 mm pad gaps inside the package (Rev F minimum)"
+	(condition "(A.memberOfFootprint('U210') && B.memberOfFootprint('U210')) || (A.memberOfFootprint('U211') && B.memberOfFootprint('U211'))")
+	(constraint clearance (min 0.15mm)))
+
+(rule "Ethernet PHY U5: 0.2 mm thermal vias in the exposed pad (library footprint)"
+	(condition "A.memberOfFootprint('U5')")
+	(constraint hole_size (min 0.2mm)))
+
+(rule "Library footprints with 0.15-0.225 mm rings: U5 thermal vias, J6 SWD header, J3/J3(2)1 JST PH, J201 shield tabs"
+	(condition "A.memberOfFootprint('U5') || A.memberOfFootprint('J6') || A.memberOfFootprint('J3') || A.memberOfFootprint('J3(2)1') || A.memberOfFootprint('J201')")
+	(constraint annular_width (min 0.15mm)))
+
+(rule "Pads inside one part keep the library spacing (net-class gaps are for tracks, vias and pours)"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('U2') && B.memberOfFootprint('U2')) || (A.memberOfFootprint('J201') && B.memberOfFootprint('J201')) || (A.memberOfFootprint('J6') && B.memberOfFootprint('J6')) || (A.memberOfFootprint('U5') && B.memberOfFootprint('U5')) || (A.memberOfFootprint('U203') && B.memberOfFootprint('U203')) || (A.memberOfFootprint('U310') && B.memberOfFootprint('U310')) || (A.memberOfFootprint('U125') && B.memberOfFootprint('U125')) || (A.memberOfFootprint('U126') && B.memberOfFootprint('U126')) || (A.memberOfFootprint('U120') && B.memberOfFootprint('U120')))")
+	(constraint clearance (min 0.15mm)))
+
+(rule "USB-C J201: shield pads next to the plastic pegs (library footprint)"
+	(condition "A.memberOfFootprint('J201') && B.memberOfFootprint('J201')")
+	(constraint hole_clearance (min 0.15mm)))
+
+(rule "Isolation barrier: island copper 7 mm from everything else (all layers; wide-SOIC isolators give 7.25 mm)"
+	(condition "((((A.NetName == '/V*I Sensing/*' && A.NetName != '/V*I Sensing/Isolated power/T_D1' && A.NetName != '/V*I Sensing/Isolated power/T_D2' && A.NetName != '/V*I Sensing/Isolated power/VDRV' && A.NetName != '/V*I Sensing/Isolation and MCU interface/U6_OD' && A.NetName != '/V*I Sensing/Isolation and MCU interface/U7_OA' && A.NetName != '/V*I Sensing/Isolation and MCU interface/U7_OB' && A.NetName != '/V*I Sensing/Isolation and MCU interface/U7_OC' && A.NetName != '/V*I Sensing/Thermal and fan/FAN5') || A.NetName == '+1V8_ISO' || A.NetName == '+5V_ISO' || A.NetName == 'ADC_CS' || A.NetName == 'ADC_IN0N' || A.NetName == 'ADC_IN0P' || A.NetName == 'ADC_IN1N' || A.NetName == 'ADC_IN1P' || A.NetName == 'ADC_RST' || A.NetName == 'ADC_SCK' || A.NetName == 'ADC_SDI' || A.NetName == 'BAT+' || A.NetName == 'BAT-' || A.NetName == 'FRAME_ISO' || A.NetName == 'GND_SENSE' || A.NetName == 'SCKOUT_ISO' || A.NetName == 'SDO0_ISO' || A.NetName == 'SDO4_ISO' || A.NetName == 'VOCM' || A.NetName == 'VREF_OFS') || A.NetName == 'unconnected-(J306-Pin_2-Pad2)' || A.NetName == 'unconnected-(U303-REF-PadD2)' || A.NetName == 'unconnected-(U303-SDO1-PadC8)' || A.NetName == 'unconnected-(U303-SDO2-PadD7)' || A.NetName == 'unconnected-(U303-SDO3-PadC7)' || A.NetName == 'unconnected-(U303-SDO5-PadG8)' || A.NetName == 'unconnected-(U303-SDO6-PadF7)' || A.NetName == 'unconnected-(U303-SDO7-PadG7)' || A.NetName == 'unconnected-(U304-NC-Pad1)' || A.NetName == 'unconnected-(U304-NC-Pad3)' || A.NetName == 'unconnected-(U304-NC-Pad5)' || A.NetName == 'unconnected-(U304-NC-Pad7)' || A.NetName == 'unconnected-(U304-NC-Pad8)' || A.NetName == 'unconnected-(U305-Q0-Pad14)' || A.NetName == 'unconnected-(U305-Q1-Pad13)' || A.NetName == 'unconnected-(U305-TC-Pad15)' || A.NetName == 'unconnected-(U309-PG-Pad5)' || A.NetName == 'unconnected-(U310-PG-Pad4)' || A.NetName == 'unconnected-(U312-CONV*IN-Pad2)' || A.NetName == 'unconnected-(U312-FUNC-Pad3)') || A.memberOfFootprint('NT301') || A.memberOfFootprint('NT303') || A.memberOfFootprint('JP301') || A.memberOfFootprint('JP302') || (A.Type == 'Pad' && A.memberOfFootprint('U313') && (A.Pad_Number == '2' || A.Pad_Number == '5' || A.Pad_Number == '6' || A.Pad_Number == '8'))) && !(((B.NetName == '/V*I Sensing/*' && B.NetName != '/V*I Sensing/Isolated power/T_D1' && B.NetName != '/V*I Sensing/Isolated power/T_D2' && B.NetName != '/V*I Sensing/Isolated power/VDRV' && B.NetName != '/V*I Sensing/Isolation and MCU interface/U6_OD' && B.NetName != '/V*I Sensing/Isolation and MCU interface/U7_OA' && B.NetName != '/V*I Sensing/Isolation and MCU interface/U7_OB' && B.NetName != '/V*I Sensing/Isolation and MCU interface/U7_OC' && B.NetName != '/V*I Sensing/Thermal and fan/FAN5') || B.NetName == '+1V8_ISO' || B.NetName == '+5V_ISO' || B.NetName == 'ADC_CS' || B.NetName == 'ADC_IN0N' || B.NetName == 'ADC_IN0P' || B.NetName == 'ADC_IN1N' || B.NetName == 'ADC_IN1P' || B.NetName == 'ADC_RST' || B.NetName == 'ADC_SCK' || B.NetName == 'ADC_SDI' || B.NetName == 'BAT+' || B.NetName == 'BAT-' || B.NetName == 'FRAME_ISO' || B.NetName == 'GND_SENSE' || B.NetName == 'SCKOUT_ISO' || B.NetName == 'SDO0_ISO' || B.NetName == 'SDO4_ISO' || B.NetName == 'VOCM' || B.NetName == 'VREF_OFS' || B.NetName == 'unconnected-(J306-Pin_2-Pad2)' || B.NetName == 'unconnected-(U303-REF-PadD2)' || B.NetName == 'unconnected-(U303-SDO1-PadC8)' || B.NetName == 'unconnected-(U303-SDO2-PadD7)' || B.NetName == 'unconnected-(U303-SDO3-PadC7)' || B.NetName == 'unconnected-(U303-SDO5-PadG8)' || B.NetName == 'unconnected-(U303-SDO6-PadF7)' || B.NetName == 'unconnected-(U303-SDO7-PadG7)' || B.NetName == 'unconnected-(U304-NC-Pad1)' || B.NetName == 'unconnected-(U304-NC-Pad3)' || B.NetName == 'unconnected-(U304-NC-Pad5)' || B.NetName == 'unconnected-(U304-NC-Pad7)' || B.NetName == 'unconnected-(U304-NC-Pad8)' || B.NetName == 'unconnected-(U305-Q0-Pad14)' || B.NetName == 'unconnected-(U305-Q1-Pad13)' || B.NetName == 'unconnected-(U305-TC-Pad15)' || B.NetName == 'unconnected-(U309-PG-Pad5)' || B.NetName == 'unconnected-(U310-PG-Pad4)' || B.NetName == 'unconnected-(U312-CONV*IN-Pad2)' || B.NetName == 'unconnected-(U312-FUNC-Pad3)') || B.memberOfFootprint('NT301') || B.memberOfFootprint('NT303') || B.memberOfFootprint('JP301') || B.memberOfFootprint('JP302') || (B.Type == 'Pad' && B.memberOfFootprint('U313') && (B.Pad_Number == '2' || B.Pad_Number == '5' || B.Pad_Number == '6' || B.Pad_Number == '8')))")
+	(constraint clearance (min 7mm)))
+
+(rule "J6 fine-pitch GND pads: solid zone connection"
+    (condition "A.Type == 'Pad' && A.memberOfFootprint('J6') && A.NetName == 'GND'")
+    (constraint zone_connection solid))
+(rule "J114 GNDA pad on L4: the pour reaches one side only (U7_OA wraps it; pad is solid on the L2 GNDA plane)"
+    (condition "A.Type == 'Pad' && A.memberOfFootprint('J114') && A.NetName == 'GNDA'")
+    (constraint min_resolved_spokes 1))

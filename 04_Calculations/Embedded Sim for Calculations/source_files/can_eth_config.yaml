@@ -1,0 +1,114 @@
+# =====================================================================
+#  CAN FD + Ethernet monitoring simulation - every parameter lives here.
+#  Used by can_run.py and eth_run.py.
+#
+#  Only the sections the CAN / Ethernet checks need are kept. V/I,
+#  thermistor, buffer and USB values are here because the full data-path
+#  model (can_eth_pipeline.py) carries all streams at once.
+#
+#  Kinds of value:
+#    SESSION     organiser clarifications
+#    TEAM        team decision
+#    DESIGN      our firmware / design choice
+#    ASSUMPTION  our estimate - replace with a datasheet or bench number
+# =====================================================================
+
+sim:
+  seed: 1
+
+# --- V/I stream (sensing board): only its data rate matters here ---
+adc_vi:
+  sample_rate_hz: 2.0e6       # BOARD: CNV = 16 MHz / 8
+  sample_bytes: 3             # 20-bit sample sent in 3 bytes (TEAM)
+  block_samples: 2048         # DESIGN: sample pairs per DMA half-buffer = per V/I packet
+  stream_decimation: 1        # 1 = send every 2 MSPS sample
+
+thermistor:
+  frame_bytes: 64                # CAN payload; transported once inside the USB wrapper
+  tx_bus_index: 0                # Assumed CAN1 for the bus-load budget
+  tx_cpu_us: 2.0                 # Assumed cost to queue a thermal frame at 300 MHz
+  channels: 25                # PS
+  scan_rate_hz: 100.0         # TEAM: 100 samples/s per channel
+
+# --- MCU costs used by the CAN model (microseconds at 300 MHz) ---
+mcu:
+  cpu_hz: 300.0e6                  # TEAM
+  can_isr_latency_us: [0.5, 4.0]   # ASSUMPTION: delay before a CAN interrupt runs (software stamps)
+  can_isr_cpu_us: 2.0              # ASSUMPTION: CPU time per CAN frame
+  memcpy_MBps: 400.0               # ASSUMPTION: copy speed (packing cost)
+
+# ---------------------------------------------------------------------
+#  CAN FD (SESSION: transmit + receive, ping/response, 1 / 8 Mbps, 100-200 Hz)
+# ---------------------------------------------------------------------
+can:
+  scenario: realistic         # realistic = health check only; stress = random traffic at load_pct
+  stuffing_factor: 1.10       # ASSUMPTION
+  timestamping: hardware      # DESIGN
+  hw_stamp_resolution_us: 1.0 # ASSUMPTION: FDCAN counter tick
+  health_check:
+    nodes_per_bus: 2          # 2 nodes x 50 Hz x (request + reply) = 200 frames/s per bus
+    request_hz: 50.0
+    request_payload: 8
+    reply_payload: 8
+    reply_delay_ms: [0.2, 2.0]   # ASSUMPTION
+    timeout_ms: 10.0             # ASSUMPTION
+    dead_node: {bus: 0, node: 1, at_s: 5.0}   # ASSUMPTION (test case)
+  buses:
+    - name: CAN1
+      arb_bitrate: 1.0e6
+      data_bitrate: 8.0e6
+      load_pct: 60.0          # stress scenario only
+      payload_mix: {8: 0.5, 64: 0.5}
+    - name: CAN2
+      arb_bitrate: 1.0e6
+      data_bitrate: 8.0e6
+      load_pct: 40.0
+      payload_mix: {8: 0.7, 32: 0.3}
+
+# ---------------------------------------------------------------------
+#  Ethernet monitoring (bonus; SESSION: RJ45 100BASE-TX, passive)
+# ---------------------------------------------------------------------
+ethernet:
+  enabled: true
+  link_bps: 100.0e6
+  wire_overhead_bytes: 20
+  connection: mirror
+  node_visible_pct: 5.0
+  traffic:                    # ASSUMPTION: the robot network's traffic
+    load_pct: 30.0
+    frame_mix: {64: 0.5, 512: 0.2, 1518: 0.3}
+  capture:
+    snaplen_bytes: 128
+    keep_pct: 100.0
+  irq_batch_frames: 8
+  irq_timeout_us: 50.0
+  irq_cpu_us: 2.0
+  frame_cpu_us: 0.5
+  timestamping: hardware
+  hw_stamp_error_us: 0.05
+  sw_isr_latency_us: [0.5, 4.0]
+
+# ---------------------------------------------------------------------
+#  Buffering and USB (full data-path run)
+# ---------------------------------------------------------------------
+buffer:
+  ring_bytes: 368640          # 360 KB ring in AXI SRAM (DESIGN)
+  psram_bytes: 0                 # Ring-only CAN/Ethernet test; the memory study models the fitted 32 MiB.
+  drop_order: [eth, vi]
+  event_reserve_bytes: 16384  # Firmware plan: CAN and fault/status space within the ring
+
+usb:
+  throughput_Bps: 35.0e6      # ASSUMPTION: sustained USB HS bulk rate
+  chunk_ms: 0.5
+  host_queue_bytes: 4194304   # DESIGN: 64 queued reads x 64 KB on the laptop
+  app_read_Bps: 200.0e6       # ASSUMPTION
+  stalls:                     # ASSUMPTION: laptop app pauses
+    every_s: 2.0
+    duration_ms: [5.0, 40.0]
+    rare: [{t_s: 5.0, duration_ms: 200.0}]
+  controller_gaps:            # ASSUMPTION: USB controller pauses
+    mean_interval_ms: 100.0
+    duration_ms: [0.5, 3.0]
+
+pipeline:
+  duration_s: 10.0

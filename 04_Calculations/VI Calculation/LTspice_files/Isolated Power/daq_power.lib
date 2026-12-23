@@ -1,0 +1,71 @@
+* Wurth Elektronik 760390014 push-pull transformer (WE-PPTI), for SN6505/SN6501
+* Datasheet values: N1+N2 : N3+N4 = 1 : 1.3, L(N1+N2) = 475 uH min @ 10 kHz,
+* DCR N1+N2 = 0.31 ohm max, N3+N4 = 0.37 ohm max, ET product 11 V-us (N1, bipolar),
+* 2500 VAC functional isolation, interwinding capacitance 12.5 pF typ.
+* Pins (CHECK against the datasheet drawing before layout):
+*   1 = primary end, 2 = primary centre tap, 3 = primary end
+*   4 = secondary end, 5 = secondary centre tap, 6 = secondary end
+* Dots: pins 1 and 4 in phase. Leakage is NOT in the datasheet: coupling 0.998 is an assumption (edit K1).
+* Linear model: core saturation is not modelled (check volt-seconds < 11 V-us per half yourself).
+.subckt W760390014 1 2 3 4 5 6
+LP1 1  p1 118.75u
+RP1 p1 2  0.155
+LP2 2  p2 118.75u
+RP2 p2 3  0.155
+LS1 4  s1 200.7u
+RS1 s1 5  0.185
+LS2 5  s2 200.7u
+RS2 s2 6  0.185
+K1 LP1 LP2 LS1 LS2 0.998
+CIW 2 5 12.5p
+RISO 2 5 1G
+.ends W760390014
+*
+*
+* SN6505B-style push-pull driver (stand-in, not TI's model). fsw = switching frequency.
+* MCU_PWRCLK = 1 MHz -> SN6505B divides by 2 -> 500 kHz. 0.2 ohm switches, body diodes, 60 pF.
+.subckt PP_DRIVER D1 D2 GND params: fsw=500k
+VA a GND PULSE(0 1 0 5n 5n {0.5/fsw-60n} {1/fsw})
+VB b GND PULSE(0 1 {0.5/fsw} 5n 5n {0.5/fsw-60n} {1/fsw})
+S1 D1 GND a GND SWPP
+S2 D2 GND b GND SWPP
+DB1 GND D1 DBODY
+DB2 GND D2 DBODY
+CO1 D1 GND 60p
+CO2 D2 GND 60p
+.model DBODY D(Is=1n Rs=0.05 N=1.2)
+.model SWPP SW(Ron=0.2 Roff=10Meg Vt=0.5 Vh=0)
+.ends PP_DRIVER
+*
+* Approximate Schottky for PMEG4010CEH (not Nexperia's model)
+.model PMEG4010CEH D(Is=10u Rs=0.08 N=1.05 Cjo=60p M=0.4 Vj=0.4 Bv=40 Ibv=100u)
+*
+* LDO_BEH: approximate LT3045/LT3042-style regulator (NOT ADI's model) so the file runs anywhere.
+*  - 100 uA SET current into Rset (with headroom), Vout = V(SET) buffered, 260 mV dropout
+*  - 1 MHz buffer bandwidth, finite PSRR (psrr dB, high-passed so DC is exact), quiescent iq
+*  - input current = output current + iq (power is conserved)
+.subckt LDO_BEH IN SET OUT GND params: psrr=70 iq=2.3m
+BS IN SET I=100u*min(1,max(0,(V(IN,GND)-V(SET,GND)-0.05)/0.1))
+BQ IN GND I=iq*min(1,max(0,V(IN,GND)/1.5))
+CH IN nh 1u
+RH nh GND 1k
+BV nb GND V=min(V(SET,GND),max(V(IN,GND)-0.26,0))+pow(10,-psrr/20)*V(nh,GND)
+RB nb nf 1k
+CB nf GND 159p
+EB nx GND nf GND 1
+VSN nx no 0
+RO no OUT 10m
+FIN IN GND VSN 1
+.ends LDO_BEH
+*
+* Murata BLM18KG601SN1D ferrite bead (0603, high-current K type) - APPROXIMATE model
+* Fitted to datasheet: 600 ohm +/-25 % at 100 MHz, DCR 0.15 ohm max, rated 1.3 A at 85 C.
+* Rdc in series with a parallel R-L-C (impedance peak about 700 ohm near 250 MHz).
+* Small-signal, zero DC bias: real impedance drops with DC current (not modelled).
+* For Murata's own typical-value model, download BLM18KG601SN1 from Murata SimSurfing.
+.subckt BLM18KG601SN1D 1 2
+RDC 1 a 0.15
+LB  a 2 1.557u Rser=0
+RB  a 2 700
+CB  a 2 0.26p
+.ends BLM18KG601SN1D

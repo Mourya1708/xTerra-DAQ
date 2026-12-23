@@ -1,0 +1,162 @@
+{
+  "overrides": [],
+  "frames": [
+    {
+      "payload_B": 0,
+      "frame_us": 35.612500000000004,
+      "max_frames_per_s": 28080.028080028074
+    },
+    {
+      "payload_B": 8,
+      "frame_us": 44.4125,
+      "max_frames_per_s": 22516.18350689558
+    },
+    {
+      "payload_B": 12,
+      "frame_us": 48.8125,
+      "max_frames_per_s": 20486.555697823303
+    },
+    {
+      "payload_B": 16,
+      "frame_us": 53.2125,
+      "max_frames_per_s": 18792.576932111817
+    },
+    {
+      "payload_B": 20,
+      "frame_us": 58.1625,
+      "max_frames_per_s": 17193.208682570385
+    },
+    {
+      "payload_B": 24,
+      "frame_us": 62.56250000000001,
+      "max_frames_per_s": 15984.015984015981
+    },
+    {
+      "payload_B": 32,
+      "frame_us": 71.36250000000001,
+      "max_frames_per_s": 14012.961989840602
+    },
+    {
+      "payload_B": 48,
+      "frame_us": 88.9625,
+      "max_frames_per_s": 11240.691302515104
+    },
+    {
+      "payload_B": 64,
+      "frame_us": 106.56250000000001,
+      "max_frames_per_s": 9384.1642228739
+    }
+  ],
+  "A_timestamps": {
+    "frames_simulated": 77984,
+    "software_us": {
+      "min": 0.5000126588884717,
+      "max": 3.9998898274321086,
+      "mean": 2.255863709119833
+    },
+    "software_corrected_abs_max_us": 1.7558510502313611,
+    "hardware_max_us": 0.9999994270772085
+  },
+  "B_cpu": {
+    "loads_pct": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "cpu_pct": [
+      0.645915049645438,
+      1.291830099290876,
+      1.9377451489363138,
+      2.583660198581752,
+      3.2295752482271896,
+      3.8754902978726276,
+      4.5214053475180656,
+      5.167320397163504,
+      5.813235446808942,
+      6.459150496454379
+    ],
+    "frames_per_s": [
+      3229.57524822719,
+      6459.15049645438,
+      9688.72574468157,
+      12918.30099290876,
+      16147.87624113595,
+      19377.45148936314,
+      22607.026737590328,
+      25836.60198581752,
+      29066.177234044713,
+      32295.7524822719
+    ],
+    "health_frames_per_s_per_bus": 200.0,
+    "health_load_pct": 0.8882500000000001,
+    "health_cpu_pct": 0.08,
+    "thermal_tx_load_pct": 1.065625
+  },
+  "C_health_check": {
+    "requests_per_bus": 998,
+    "response_ms": {
+      "min": 0.24737730603874297,
+      "mean": 1.1402241695598265,
+      "max": 2.043352801871734
+    },
+    "response_error_us": {
+      "min": -0.936806054625003,
+      "max": 0.9813271275669472
+    },
+    "detection": {
+      "bus": "CAN1",
+      "node": 1,
+      "died_s": 5.0,
+      "detected_s": 5.020044412499999,
+      "latency_ms": 20.044412499998998,
+      "worst_case_ms": 30.0
+    }
+  },
+  "E_full_path": {
+    "realistic": {
+      "can_sent": 3743,
+      "can_dropped": 0,
+      "missing_vi_sample_ranges_inclusive": [],
+      "vi_dropped": 0,
+      "usb_load_pct": 36.524602571428574,
+      "cpu_can_pct": 0.0948600000000061
+    },
+    "stress": {
+      "can_sent": 155929,
+      "can_dropped": 0,
+      "missing_vi_sample_ranges_inclusive": [],
+      "vi_dropped": 0,
+      "usb_load_pct": 38.82943314285714,
+      "cpu_can_pct": 3.138720000002725
+    }
+  },
+  "checks": [
+    {
+      "check": "Hardware timestamp error below the 10 us target",
+      "pass": true
+    },
+    {
+      "check": "Software timestamp error below the 10 us target",
+      "pass": true
+    },
+    {
+      "check": "Dead node flagged within one request period + timeout",
+      "pass": true
+    },
+    {
+      "check": "CAN never dropped in the full data path (realistic and stress)",
+      "pass": true
+    },
+    {
+      "check": "CAN CPU below 10 % with both buses 100 % loaded",
+      "pass": true
+    }
+  ]
+}

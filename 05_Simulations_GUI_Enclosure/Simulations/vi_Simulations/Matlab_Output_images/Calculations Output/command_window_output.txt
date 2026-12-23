@@ -1,0 +1,327 @@
+
+================================  s1_transfer_bandwidth  ================================
+
+CURRENT CHANNEL  (1 mOhm shunt -> MFB FDA -> RC pole -> ADC input RC)
+---------------------------------------------------------------------
+H_I(s) = (Rsh + s*Lsh) * 1/(1+s*tau_c) * -G/(1 + s/(w0*Q) + s^2/w0^2) * 1/(1+s*tau3) * 1/(1+s*tau4)
+
+  Gain        G   = R7/(R1+R3)           = 536/(10+20)        = 17.87 V/V
+  DC transfer     = Rsh * G              = 1 mOhm * 17.87     = 17.87 mV/A  (nodal solve: 17.87 mV/A)
+  MFB pair    f0  = 1/(2*pi*sqrt(R5*R7*C2*C3))                 = 631 kHz
+              Q   = sqrt(R5*R7*C2*C3)/(C3*(R5+R7+R5*R7/(R1+R3))) = 1.02
+  Shunt zero  fz  = Rsh/(2*pi*Lsh)       = 31.8 kHz
+  C1 pole     fc  = 1/(2*pi*(R1||R3)*2*C1) = 31.4 kHz   (cancels the shunt zero)
+  Pole 3      f3  = 1/(2*pi*R10*2*C5)    = 285 kHz
+  ADC RC      f4  = 1/(2*pi*R36*C6)      = 10.6 MHz
+
+VOLTAGE CHANNEL  (4 x 4.99 kOhm || 1 nF divider + offset network -> MFB FDA -> RC pole)
+---------------------------------------------------------------------------------------
+V_ADC(s) = -G_V * H_MFB(s) * 1/(1+s*tau3) * 1/(1+s*tau4) * V_bus(s) + V_ofs
+
+  Small-signal transfer G_V (nodal solve)   = 70.16 mV/V
+  MFB pair    f0  = 1/(2*pi*sqrt(R19*R20*C18*C19))             = 414 kHz
+  Pole 3      f3  = 1/(2*pi*R29*2*C29)   = 664 kHz
+  ADC RC      f4  = 1/(2*pi*R31*C30)     = 10.6 MHz
+
+VOLTAGE CHANNEL DC MAPPING  (nodal solve with VREF into the offset network)
+---------------------------------------------------------------------------
+  V_bus =   0.0 V  ->  V_ADC = -3.4911 V
+  V_bus =  48.0 V  ->  V_ADC = -0.1237 V
+  V_bus = 100.0 V  ->  V_ADC = +3.5244 V
+  V_ADC = G_V * V_bus + V_ofs = 0.07016 * V_bus -3.4911 V
+
+RANGE AND RESOLUTION
+--------------------
+  1 LSB            = 2*Vref/2^N              = 2*4.096/2^20       = 7.8125 uV
+  Usable ADC input = +/-2*(Vocm - 0.1 V)     = +/-2*(2.048 - 0.1) = +/-3.896 V   (FDA output limit)
+  Current: full scale = +/-Vref/G_I  = +/-4.096/0.01787 = +/-229.3 A
+           usable     = +/-3.896/0.01787              = +/-218.1 A  (headroom over 200 A: 9 %)
+           1 LSB      = 7.812 uV / 17.87 mV/A     = 0.437 mA
+  Voltage: full scale = (+/-Vref - V_ofs)/G_V   = -8.6 V to 108.1 V
+           usable     = (+/-3.896 - V_ofs)/G_V   = -5.8 V to 105.3 V  (headroom over 100 V: 5.3 %)
+           1 LSB      = 7.812 uV / 70.16 mV/V     = 0.1114 mV
+  Rounding noise q/sqrt(12): 2.26 uV at 20 bits, 9.02 uV at 18 bits
+
+RESPONSE (nodal model)                          current      voltage    LTspice (I / V)
+---------------------------------------------------------------------------------------
+  -3 dB bandwidth                            271 kHz      313 kHz   270 / 310 kHz
+  droop at 200 kHz (band edge)             -1.93 dB     -1.01 dB
+  attenuation at 1.8 MHz (folds to 200k)   -35.4 dB     -37.1 dB
+  attenuation at 2.2 MHz                   -40.7 dB     -42.3 dB
+
+Why 1.8 MHz: at fs = 2 MSPS a tone at fs - f lands on f; fs - 200 kHz = 1.8 MHz.
+
+================================  s2_noise_enob_stages  ================================
+
+EQUATIONS
+--------------------
+  v_n   = sqrt( v_FE^2 + v_fold^2 + v_ADC^2 + v_jit^2 )            (independent sources add in power)
+  SNR   = 20*log10( V_FS,rms / v_n ),   V_FS,rms = Vref/sqrt(2) = 2.896 V
+  SINAD = -10*log10( 10^(-SNR/10) + 10^(THD/10) ),   THD = -103.5 dBc
+  ENOB  = (SINAD - 1.76) / 6.02
+  16 ENOB needs SINAD >= 98.08 dB  ->  noise limit v_n <= 30.50 uV rms
+
+CURRENT CHANNEL: FRONT-END NOISE, HAND MODEL (0-200 kHz at the ADC input)
+-------------------------------------------------------------------------
+  R1 (series, 10 ohm)                   2.13 uV     0.7 %
+  R3 (pole 1, 20 ohm)                   8.42 uV    10.2 %
+  R5 (MFB input, 20 ohm)                9.36 uV    12.6 %
+  R7 (feedback, 536 ohm)                1.75 uV     0.4 %
+  R10 (pole 3, 49.9 ohm)                0.53 uV     0.0 %
+  R36 (ADC input, 10 ohm)               0.25 uV     0.0 %
+  FDA voltage noise en                 23.02 uV    76.1 %
+  FDA current noise in                  0.63 uV     0.1 %
+  Front end total                      26.40 uV   (hand)   LTspice: 24.63 uV
+  Folded from above 1 MHz               2.78 uV   (hand)   LTspice: 3.23 uV
+  Front end 0-50 MHz                   46.67 uV   (hand)   LTspice: 42.07 uV
+  INPUT: no current noise file in data/, so the stored LTspice values [LTS] in daq_design_values.m are used
+
+VOLTAGE CHANNEL: FRONT-END NOISE, HAND MODEL (0-200 kHz at the ADC input)
+-------------------------------------------------------------------------
+  Divider top leg (4 x 4.99k)           0.27 uV     0.1 %
+  Divider bottom leg (4 x 4.99k)        0.27 uV     0.1 %
+  R17 (top tap, 1k)                     1.21 uV     1.1 %
+  R54 + R25 (offset pair)               1.21 uV     1.1 %
+  R18 (MFB input, 1k)                   6.51 uV    30.6 %
+  R19 (MFB, 499 ohm)                    7.25 uV    38.0 %
+  R20 (feedback, 2.87k)                 4.23 uV    12.9 %
+  R29 (pole 3, 49.9 ohm)                0.56 uV     0.2 %
+  R31 (ADC input, 10 ohm)               0.25 uV     0.0 %
+  FDA voltage noise en                  3.68 uV     9.8 %
+  FDA current noise in                  2.91 uV     6.1 %
+  Front end total                      11.76 uV   (hand)   LTspice: 11.81 uV
+  Folded from above 1 MHz               1.24 uV   (hand)   LTspice: 2.11 uV
+  Front end 0-50 MHz                   19.53 uV   (hand)   LTspice: 19.28 uV
+  INPUT: no voltage noise file in data/, so the stored LTspice values [LTS] in daq_design_values.m are used
+
+STAGE TERMS
+--------------------
+  Sensor (shunt 4kTR)  v = sqrt(4kT*Rsh)*G_I/Rsh... = sqrt(4kT*1e-03)*17.87*sqrt(200000 Hz) = 0.033 uV  (current only)
+  ADC                  v = V_FS*10^(-SNR/20)*sqrt(B/(fs/2)) = 2.896*10^(-104/20)*sqrt(200k/1000k) = 8.17 uV
+  Clock jitter         t_j = sqrt(1.42^2 + 1.02^2 + 0.32^2) ps = 1.78 ps
+                       v = 2*pi*f*V_FS*t_j*sqrt(B/(fs/2)) at f = 10 kHz = 0.145 uV
+
+CURRENT CHANNEL: NOISE BUILT UP STAGE BY STAGE (LTspice front end, 0-200 kHz)
+-----------------------------------------------------------------------------
+  stage                 adds (uV)   total (uV)   SNR (dB)      SINAD     ENOB
+  1 Sensor                  0.033         0.03     158.99     103.50    16.90
+  2 + Front end            24.630        24.63     101.41      99.32    16.21
+  3 + Folded back           3.230        24.84     101.33      99.27    16.20
+  4 + ADC                   8.173        26.15     100.89      98.99    16.15
+  5 + Clock jitter          0.145        26.15     100.89      98.99    16.15
+  Net: v_n = 26.15 uV -> SNR = 20*log10(2.896 V / 26.15 uV) = 100.89 dB -> SINAD = 98.99 dB -> ENOB = (98.99 - 1.76)/6.02 = 16.15 bits
+       headroom to the 16-ENOB limit: 4.35 uV
+  Same chain with the hand-model front end: v_n = 27.77 uV -> ENOB = 16.09 bits
+
+CURRENT CHANNEL: BEFORE THE DIGITAL FILTER (raw 2 MSPS stream as it reaches the laptop, noise in 0-1 MHz)
+---------------------------------------------------------------------------------------------------------
+  front end: LTspice 0-50 MHz = 42.07 uV, all of it folds into 0-1 MHz (so "folded back" is included there)
+  ADC over 0-1 MHz: 2.896*10^(-104/20) = 18.27 uV;  jitter over 0-1 MHz: 0.323 uV
+  stage                 adds (uV)   total (uV)   SNR (dB)      SINAD     ENOB
+  1 Sensor                  0.073         0.07     152.00     103.50    16.90
+  2 + Front end            42.070        42.07      96.76      95.92    15.64
+  3 + Folded back           0.000        42.07      96.76      95.92    15.64
+  4 + ADC                  18.274        45.87      96.01      95.29    15.54
+  5 + Clock jitter          0.323        45.87      96.01      95.29    15.54
+  Before the filter: v_n = 45.87 uV -> SNR 96.01 dB -> ENOB 15.54 bits
+  After the 200 kHz filter on the laptop: v_n = 26.15 uV -> SNR 100.89 dB -> ENOB 16.15 bits  (gain 0.61 bit)
+  (pure white noise would gain 10*log10(1000 kHz/200 kHz)/6.02 = 1.16 bit; less here because THD and the in-band
+   front-end noise are not reduced by the filter)
+  Ceiling (noiseless front end, ADC + THD only): ENOB 16.78
+
+VOLTAGE CHANNEL: NOISE BUILT UP STAGE BY STAGE (LTspice front end, 0-200 kHz)
+-----------------------------------------------------------------------------
+  stage                 adds (uV)   total (uV)   SNR (dB)      SINAD     ENOB
+  1 Sensor                  0.000         0.00     322.31     103.50    16.90
+  2 + Front end            11.810        11.81     107.79     102.13    16.67
+  3 + Folded back           2.110        12.00     107.66     102.09    16.67
+  4 + ADC                   8.173        14.52     106.00     101.56    16.58
+  5 + Clock jitter          0.145        14.52     106.00     101.56    16.58
+  Net: v_n = 14.52 uV -> SNR = 20*log10(2.896 V / 14.52 uV) = 106.00 dB -> SINAD = 101.56 dB -> ENOB = (101.56 - 1.76)/6.02 = 16.58 bits
+       headroom to the 16-ENOB limit: 15.99 uV
+  Same chain with the hand-model front end: v_n = 14.37 uV -> ENOB = 16.58 bits
+
+VOLTAGE CHANNEL: BEFORE THE DIGITAL FILTER (raw 2 MSPS stream as it reaches the laptop, noise in 0-1 MHz)
+---------------------------------------------------------------------------------------------------------
+  front end: LTspice 0-50 MHz = 19.28 uV, all of it folds into 0-1 MHz (so "folded back" is included there)
+  ADC over 0-1 MHz: 2.896*10^(-104/20) = 18.27 uV;  jitter over 0-1 MHz: 0.323 uV
+  stage                 adds (uV)   total (uV)   SNR (dB)      SINAD     ENOB
+  1 Sensor                  0.000         0.00     322.31     103.50    16.90
+  2 + Front end            19.280        19.28     103.53     100.51    16.40
+  3 + Folded back           0.000        19.28     103.53     100.51    16.40
+  4 + ADC                  18.274        26.56     100.75      98.90    16.14
+  5 + Clock jitter          0.323        26.57     100.75      98.90    16.14
+  Before the filter: v_n = 26.57 uV -> SNR 100.75 dB -> ENOB 16.14 bits
+  After the 200 kHz filter on the laptop: v_n = 14.52 uV -> SNR 106.00 dB -> ENOB 16.58 bits  (gain 0.44 bit)
+  (pure white noise would gain 10*log10(1000 kHz/200 kHz)/6.02 = 1.16 bit; less here because THD and the in-band
+   front-end noise are not reduced by the filter)
+  Ceiling (noiseless front end, ADC + THD only): ENOB 16.78
+
+IN UNITS OF THE MEASURED QUANTITY
+---------------------------------
+  Current: 26.15 uV / 17.87 mV/A = 1.464 mA rms      Voltage: 14.52 uV / 70.16 mV/V = 0.207 mV rms
+warning: legend: 'best' not yet implemented for location specifier, using 'northeast' instead
+warning: legend: 'best' not yet implemented for location specifier, using 'northeast' instead
+warning: legend: 'best' not yet implemented for location specifier, using 'northeast' instead
+warning: legend: 'best' not yet implemented for location specifier, using 'northeast' instead
+
+================================  s3_enob_vs_frequency  ================================
+
+ENOB ACROSS THE BAND, BEFORE the digital filter (raw 2 MSPS, 0-1 MHz)
+---------------------------------------------------------------------
+  SNR(f) = 20*log10( V_FS*|H(f)/H(0)| / sqrt(v_fixed^2 + v_jit(f)^2) ),  ENOB = (SINAD - 1.76)/6.02
+  v_fixed: current 45.87 uV, voltage 26.56 uV;  t_j = 1.78 ps;  THD = -103.5 dBc
+
+   f (kHz) |   droop I    jitter    SNR I  ENOB I |   droop V    SNR V  ENOB V
+         1 |   -0.00 dB   0.03 uV    96.01   15.54 |    0.05 dB   100.80   16.14
+         2 |   -0.00 dB   0.06 uV    96.01   15.54 |    0.05 dB   100.80   16.14
+         5 |   -0.00 dB   0.16 uV    96.00   15.54 |    0.04 dB   100.79   16.14
+        10 |   -0.01 dB   0.32 uV    96.00   15.54 |    0.04 dB   100.79   16.14
+        20 |   -0.03 dB   0.65 uV    95.97   15.53 |    0.04 dB   100.78   16.14
+        50 |   -0.17 dB   1.62 uV    95.83   15.51 |    0.03 dB   100.77   16.14
+       100 |   -0.60 dB   3.23 uV    95.38   15.45 |   -0.13 dB   100.56   16.12
+       150 |   -1.22 dB   4.85 uV    94.74   15.36 |   -0.47 dB   100.14   16.07
+       200 |   -1.93 dB   6.47 uV    93.99   15.24 |   -1.01 dB    99.49   15.99
+
+ENOB ACROSS THE BAND, AFTER the 200 kHz filter on the laptop
+------------------------------------------------------------
+  SNR(f) = 20*log10( V_FS*|H(f)/H(0)| / sqrt(v_fixed^2 + v_jit(f)^2) ),  ENOB = (SINAD - 1.76)/6.02
+  v_fixed: current 26.15 uV, voltage 14.52 uV;  t_j = 1.78 ps;  THD = -103.5 dBc
+
+   f (kHz) |   droop I    jitter    SNR I  ENOB I |   droop V    SNR V  ENOB V
+         1 |   -0.00 dB   0.01 uV   100.89   16.15 |    0.05 dB   106.05   16.58
+         2 |   -0.00 dB   0.03 uV   100.89   16.15 |    0.05 dB   106.05   16.58
+         5 |   -0.00 dB   0.07 uV   100.88   16.15 |    0.04 dB   106.04   16.58
+        10 |   -0.01 dB   0.14 uV   100.88   16.15 |    0.04 dB   106.04   16.58
+        20 |   -0.03 dB   0.29 uV   100.85   16.15 |    0.04 dB   106.03   16.58
+        50 |   -0.17 dB   0.72 uV   100.71   16.13 |    0.03 dB   106.02   16.58
+       100 |   -0.60 dB   1.45 uV   100.27   16.08 |   -0.13 dB   105.83   16.57
+       150 |   -1.22 dB   2.17 uV    99.64   16.01 |   -0.47 dB   105.43   16.54
+       200 |   -1.93 dB   2.89 uV    98.90   15.92 |   -1.01 dB   104.82   16.50
+
+SUMMARY
+--------------------
+  current after the filter: 16.15 bits at 1 kHz, 15.92 bits at 200 kHz, at or above 16 bits up to 156 kHz
+  current before the filter: 15.54 bits at 1 kHz, 15.24 bits at 200 kHz (filter gain 0.61 bit at 1 kHz)
+  voltage after the filter: 16.58 bits at 1 kHz, 16.50 bits at 200 kHz, above 16 bits over the whole band
+  voltage before the filter: 16.14 bits at 1 kHz, 15.99 bits at 200 kHz (filter gain 0.44 bit at 1 kHz)
+warning: legend: 'best' not yet implemented for location specifier, using 'northeast' instead
+warning: legend: 'best' not yet implemented for location specifier, using 'northeast' instead
+warning: legend: 'best' not yet implemented for location specifier, using 'northeast' instead
+warning: legend: 'best' not yet implemented for location specifier, using 'northeast' instead
+
+================================  s4_iterations  ================================
+
+ITERATIONS, AFTER THE 200 kHz DIGITAL FILTER (laptop)  (current: front end / folded / ADC / jitter -> total; full-scale ENOB)
+-----------------------------------------------------------------------------------------------------------------------------
+  variant                    FE    fold     ADC    jit  total    SNR I   ENOB I   V tot    SNR V  ENOB V shunt@90A
+  3rd, 5 mOhm              6.85    1.25    8.17   0.14  10.74   108.62    16.71   14.54   105.99   16.58    40.5 W
+  4th, 5 mOhm              9.55    0.99    8.17   0.14  12.61   107.22    16.65   17.00   104.63   16.49    40.5 W
+  3rd, 1 mOhm (final)     24.63    3.23    8.17   0.14  26.15   100.89    16.15   14.54   105.99   16.58     8.1 W
+  4th, 1 mOhm             31.53    2.62    8.17   0.14  32.68    98.95    15.93   17.00   104.63   16.49     8.1 W
+  (noise in uV rms, SNR in dB, ENOB in bits)
+
+BEFORE THE DIGITAL FILTER (raw 2 MSPS stream)
+---------------------------------------------
+  3rd, 1 mOhm (final)    v_n = sqrt(42.07^2 + 18.27^2) = 45.87 uV  SNR 96.01 dB  ENOB 15.54 bits
+  Other variants: not computed - their 0-50 MHz front-end noise was not recorded.
+  Add d.iter.I_fe50M (one value per variant, from LTspice .noise to 50 MHz) to compute them.
+
+WHY THE NUMBERS MOVE
+--------------------
+  Shunt 5 -> 1 mOhm: signal at 200 A falls 1.0 V -> 0.2 V, so the gain rises 5x; front-end noise 6.85 -> 24.63 uV (x3.6);
+                     ENOB 16.71 -> 16.15 bits (-0.56 bit) for 40.5 W -> 8.1 W in the shunt (P = I^2 R at 90 A).
+  3rd -> 4th order (1 mOhm): front end 24.63 -> 31.53 uV, folded 3.23 -> 2.62 uV: total 26.15 -> 32.68 uV, ENOB 16.15 -> 15.93.
+  Only "3rd, 1 mOhm (final)" keeps both channels above 16 ENOB with a shunt loss a 10 W shunt can carry.
+  Yardstick: the final circuit against the -40..200 A test sine (1.517 V rms, -5.6 dBFS) gives 15.43 bits,
+             against a full-scale sine 16.15 bits: same noise, different reference.
+
+================================  s5_power_budget  ================================
+Isolator activity: U306 88 Mbps, U307 120 Mbps (sum of 4 channels)
+
+                                 typ    max          typ    max
++5V_ISO
+  Analog front end              16.00  16.00 mA    80.0   80.0 mW   LTspice
+  AD4630-20 VDD_5V               2.70   3.20 mA    13.5   16.0 mW   datasheet
+  ADR4540 quiescent              0.70   0.95 mA     3.5    4.8 mW   EST
+  VOCM divider 2k+2k             1.02   1.02 mA     5.1    5.1 mW   schematic
+  VREF_OFS network               1.00   1.00 mA     5.0    5.0 mW   schematic (approx)
+  TMP05                          0.37   0.50 mA     1.8    2.5 mW   EST
++1V8_ISO
+  AD4630-20 VDD_1.8V             8.20  11.20 mA    14.8   20.2 mW   datasheet
+  AD4630-20 VIO (1 lane)         0.60   0.60 mA     1.1    1.1 mW   datasheet typ (max not given)
+  XO 16 MHz ECS-2520MV           3.00   5.00 mA     5.4    9.0 mW   EST
+  74LVC161 + CNV drive           1.00   2.00 mA     1.8    3.6 mW   EST
+  U306 ISO6041 island side       2.10   2.62 mA     3.8    4.7 mW   table, 88 Mbps total
+  U307 ISO6041 island side       2.52   3.10 mA     4.5    5.6 mW   table, 120 Mbps total
++3V3 (MCU side)
+  U306 ISO6041 MCU side          2.25   2.86 mA     7.4    9.5 mW   table, 88 Mbps total
+  U307 ISO6041 MCU side          2.72   3.42 mA     9.0   11.3 mW   table, 120 Mbps total
+
+Summary (mW)                            typ      max
+Front end                              80.0     80.0
+ADC section on +5V_ISO                 29.0     33.4
+ADC section on +1V8_ISO                31.3     44.1
+ADC section on +3V3 (MCU side)         16.4     20.7
+= ADC section, parts only              76.7     98.2
+LT3045 heat                            37.4     42.0
+LT3042 heat                            87.1    121.3
+Isolated converter heat                66.2    137.5
+TOTAL from USB (sensing, no fan)      347.4    479.1
+USB current (no fan): 69 / 96 mA at 5 V
+Front end share of total: 23 % / 17 %
+
+EQUATIONS WITH NUMBERS (typical)
+--------------------------------
+  +5V_ISO load    = 5 V x 21.80 mA            = 109.0 mW
+  +1V8_ISO load   = 1.8 V x 17.42 mA           = 31.3 mW
+  LT3045 loss     = 6.1 V x 24.00 mA - 109.0 mW = 37.4 mW
+  LT3042 loss     = 6.1 V x 19.42 mA - 31.3 mW = 87.1 mW   (drops 4.3 V: the largest single loss)
+  Converter input = 6.1 V x 43.41 mA / 0.80    = 331.0 mW
+  MCU-side ISO    = 3.3 V x 4.97 mA           = 16.4 mW
+  TOTAL from USB  = 331.0 + 16.4              = 347.4 mW typ, 479.1 mW max  (budget 2000 mW: 17 % / 24 %)
+  Not from USB: shunt 90^2 x 1 mOhm = 8.1 W from the battery; fan (if fitted) adds its own rating.
+
+================================  s6_shunt_thermal  ================================
+
+SHUNT POWER  P = I^2 * R  at 90 A continuous
+--------------------------------------------
+  5 mOhm           P = 90^2 x 5.000 mOhm =  40.5 W   ABOVE the 10 W rating
+  1 mOhm (chosen)  P = 90^2 x 1.000 mOhm =   8.1 W   within the 10 W rating
+  0.625 mOhm       P = 90^2 x 0.625 mOhm =   5.1 W   within the 10 W rating
+
+RESISTOR TEMPERATURE  T_res = T_amb + P * R_th,total
+----------------------------------------------------
+  no heatsink        R_th = 15.0 K/W
+  heatsink, natural  R_th = R_thi + R_pad + R_hs = 6.0 + 0.5 + 2.6 = 9.1 K/W
+  heatsink, fan      R_th = 6.0 + 0.5 + 2.0 = 8.5 K/W   (needs >= 300 LFM through the fins)
+
+  shunt               P (W)    no heatsink heatsink natural heatsink + fan
+  5 mOhm               40.5         648 C           409 C           384 C
+  1 mOhm (chosen)       8.1         162 C           114 C           109 C
+  0.625 mOhm            5.1         116 C            86 C            83 C
+  (T_amb = 40 C; limit 125 C)
+
+  Chosen 1 mOhm, natural convection: heatsink 61 C, resistor 114 C -> margin 11 K to 125 C
+  Chosen 1 mOhm, with fan:           resistor 109 C -> margin 16 K
+  At T_amb = 25 C:                    resistor 99 C (natural), 94 C (fan)
+  Without a heatsink: 162 C -> not possible; the heatsink is required.
+
+MAXIMUM CONTINUOUS CURRENT, 1 mOhm
+----------------------------------
+  power rating:  I = sqrt(P_rated/R)                 = sqrt(10/0.001)        = 100 A
+  temperature:   I = sqrt((T_max-T_amb)/(R*R_th))    = sqrt(85/(0.001*9.1)) = 97 A natural, 100 A with fan
+  -> 90 A continuous is covered with 7 % margin (natural convection)
+
+PEAK CURRENT PULSE
+--------------------
+  E = I^2 * R * t = 200^2 x 0.001 x 0.0001 s = 4.0 mJ   (rating 2 J in 10 ms: 500x margin)
+  Peak power 40 W for 100 us: absorbed by the shunt body, no steady temperature rise.
+
+ACCURACY: SHUNT TEMPERATURE COEFFICIENT
+---------------------------------------
+  uncorrected gain shift at 114 C = TCR x (T - T_cal) = 75 ppm/K x 89 K = 0.67 %  (1331 mA at 200 A)
+  with TMP05 correction (+/-1 C): TCR x 1 K = 0.0075 %  (15 mA at 200 A)
+  The TMP05 sits on the heatsink: firmware estimates T_res = T_hs + P*(R_thi + R_pad) = T_hs + 52.6 K at 90 A.
+
+Plots saved in the results folder

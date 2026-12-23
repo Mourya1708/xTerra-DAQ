@@ -1,0 +1,19 @@
+# Firmware guide: default streaming mode, times relative to FRAME at MCU.
+frame_mhz: 2
+timer_mhz: 300
+cpu_mhz: 300
+bits: 20
+ticks_per_bit: 6
+cs_start_ticks: 4
+cs_width_ticks: 125
+clock_delay_ticks: 4
+select_width_ticks: 135  # RX NSS starts on FRAME
+quiet_after_ns: 9.8
+quiet_before_ns: 19.6
+crossing_ns: 43
+# Firmware study assumptions; measure costs on target.
+block_pairs: 2048
+irq_cycles: 40
+fixed_cycles: 2000
+copy_cycles_per_byte: 0.5
+packed_bytes_per_channel: 3

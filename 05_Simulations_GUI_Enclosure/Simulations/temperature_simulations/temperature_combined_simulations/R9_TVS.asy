@@ -1,0 +1,10 @@
+Version 4
+SymbolType BLOCK
+RECTANGLE Normal 0 0 96 64
+WINDOW 0 48 -24 Center 2
+WINDOW 3 48 88 Center 0
+SYMATTR Prefix X
+SYMATTR Description TPD4E05U06 channel
+PIN 0 32 LEFT 8
+PINATTR PinName P
+PINATTR SpiceOrder 1

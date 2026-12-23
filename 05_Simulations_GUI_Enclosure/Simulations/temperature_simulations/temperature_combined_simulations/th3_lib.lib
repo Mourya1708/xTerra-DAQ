@@ -1,0 +1,254 @@
+* th3_lib.lib - behavioural parts for the Rev 9 three-thermistor simulation
+* Every number used here is a .param in th3_settings.txt (edit there, or from MATLAB).
+* Node 0 = GNDA. Digital GND is tied to GNDA (net tie NT101).
+
+* ---------- thermistor law used when you drive LTspice directly (MATLAB writes RPk itself) ----------
+.func RNTC(t,r25,b) {r25*exp(b*(1/(t+273.15)-1/298.15))}
+
+* ---------- MCU GPIO sequencer (one BSRR write per slot, Rev 9 firmware timing) ----------
+* Only 6 slots are used: slot s = 0,1,2 -> inputs A1..A3 (CH1..CH3), s = 3,4,5 -> A14, A15, A16 (references).
+* At each slot start: A0..A2 = (input-1) mod 8, MUX_HALF = (input >= 9), RANGE_A = RNGk of that channel.
+* EXC_EN rises TEN_DLY after the address and falls at TEXC_OFF (600 us). After slot 6 the bank idles
+* (EXC_EN low) for the rest of the 10 ms frame. Edges are smoothed to ~10 ns.
+.func SIDX(t) {floor((t-TSTART)/TSLOT)}
+.func NIDX(t) {SIDX(t)+10*u(SIDX(t)-2.5)}
+.func ADDR(t) {NIDX(t)-8*floor(NIDX(t)/8)}
+.func TIN(t) {t-TSTART-SIDX(t)*TSLOT}
+.subckt SEQ3 A0 A1 A2 HALF RNG EXC
+B0 a0 0 V=3.3*u(time-TSTART)*(ADDR(time)-2*floor(ADDR(time)/2))
+B1 a1 0 V=3.3*u(time-TSTART)*(floor(ADDR(time)/2)-2*floor(ADDR(time)/4))
+B2 a2 0 V=3.3*u(time-TSTART)*floor(ADDR(time)/4)
+B3 hf 0 V=3.3*u(time-TSTART)*floor(NIDX(time)/8)
+B4 rg 0 V=3.3*u(time-TSTART)*(RNG1*u(0.5-NIDX(time))+RNG2*u(NIDX(time)-0.5)*u(1.5-NIDX(time))+RNG3*u(NIDX(time)-1.5)*u(2.5-NIDX(time)))
+B5 ex 0 V=3.3*u(time-TSTART)*u(5.5-SIDX(time))*u(TIN(time)-TEN_DLY)*u(TEXC_OFF-TIN(time))
+R0 a0 A0 1k
+C0 A0 0 10p
+R1 a1 A1 1k
+C1 A1 0 10p
+R2 a2 A2 1k
+C2 A2 0 10p
+R3 hf HALF 1k
+C3 HALF 0 10p
+R4 rg RNG 1k
+C4 RNG 0 10p
+R5 ex EXC 1k
+C5 EXC 0 10p
+.ends SEQ3
+
+* ---------- U125 74HC238 3-to-8 decoder (outputs Y0..Y3 used; active HIGH when E1=E2=L, E3=H) ----------
+.subckt DEC238 A0 A1 A2 E1 E2 E3 Y0 Y1 Y2 Y3 VCC
+B0 y0 0 V=V(VCC)*u(V(E3)-1.6)*u(1.6-V(E1))*u(1.6-V(E2))*u(1.6-V(A2))*u(1.6-V(A1))*u(1.6-V(A0))
+B1 y1 0 V=V(VCC)*u(V(E3)-1.6)*u(1.6-V(E1))*u(1.6-V(E2))*u(1.6-V(A2))*u(1.6-V(A1))*u(V(A0)-1.6)
+B2 y2 0 V=V(VCC)*u(V(E3)-1.6)*u(1.6-V(E1))*u(1.6-V(E2))*u(1.6-V(A2))*u(V(A1)-1.6)*u(1.6-V(A0))
+B3 y3 0 V=V(VCC)*u(V(E3)-1.6)*u(1.6-V(E1))*u(1.6-V(E2))*u(1.6-V(A2))*u(V(A1)-1.6)*u(V(A0)-1.6)
+R0 y0 Y0 1k
+C0 Y0 0 15p
+R1 y1 Y1 1k
+C1 Y1 0 15p
+R2 y2 Y2 1k
+C2 Y2 0 15p
+R3 y3 Y3 1k
+C3 Y3 0 15p
+.ends DEC238
+
+* ---------- U120 SN74LVC1G18 1-of-2 demux: S=L -> Y0 = A, S=H -> Y1 = A ----------
+.subckt SEL1G18 A S Y0 Y1 VCC
+B0 y0 0 V=V(A)*u(1.6-V(S))
+B1 y1 0 V=V(A)*u(V(S)-1.6)
+R0 y0 Y0 500
+C0 Y0 0 10p
+R1 y1 Y1 500
+C1 Y1 0 10p
+.ends SEL1G18
+
+* ---------- 8:1 analogue mux (TMUX1208 / TMUX1108 pin order) ----------
+* RON on-resistance, CSOFF source cap, CDOFF drain cap, QINJ charge injection per edge,
+* ILK off-leakage current out of every source pin (positive = pulls the pin down), ESD clamps to VDD/GND.
+.subckt TMUX_B A2 A1 A0 EN S1 S2 S3 S4 S5 S6 S7 S8 D VDD GND params: RON=4 CSOFF=7p CDOFF=60p QINJ=7p ILK=0
+BC1 r1 0 V=5/(1+exp(-(V(EN)-1.2)/0.05))/(1+exp((V(A2)-1.2)/0.05))/(1+exp((V(A1)-1.2)/0.05))/(1+exp((V(A0)-1.2)/0.05))
+BC2 r2 0 V=5/(1+exp(-(V(EN)-1.2)/0.05))/(1+exp((V(A2)-1.2)/0.05))/(1+exp((V(A1)-1.2)/0.05))/(1+exp(-(V(A0)-1.2)/0.05))
+BC3 r3 0 V=5/(1+exp(-(V(EN)-1.2)/0.05))/(1+exp((V(A2)-1.2)/0.05))/(1+exp(-(V(A1)-1.2)/0.05))/(1+exp((V(A0)-1.2)/0.05))
+BC4 r4 0 V=5/(1+exp(-(V(EN)-1.2)/0.05))/(1+exp((V(A2)-1.2)/0.05))/(1+exp(-(V(A1)-1.2)/0.05))/(1+exp(-(V(A0)-1.2)/0.05))
+BC5 r5 0 V=5/(1+exp(-(V(EN)-1.2)/0.05))/(1+exp(-(V(A2)-1.2)/0.05))/(1+exp((V(A1)-1.2)/0.05))/(1+exp((V(A0)-1.2)/0.05))
+BC6 r6 0 V=5/(1+exp(-(V(EN)-1.2)/0.05))/(1+exp(-(V(A2)-1.2)/0.05))/(1+exp((V(A1)-1.2)/0.05))/(1+exp(-(V(A0)-1.2)/0.05))
+BC7 r7 0 V=5/(1+exp(-(V(EN)-1.2)/0.05))/(1+exp(-(V(A2)-1.2)/0.05))/(1+exp(-(V(A1)-1.2)/0.05))/(1+exp((V(A0)-1.2)/0.05))
+BC8 r8 0 V=5/(1+exp(-(V(EN)-1.2)/0.05))/(1+exp(-(V(A2)-1.2)/0.05))/(1+exp(-(V(A1)-1.2)/0.05))/(1+exp(-(V(A0)-1.2)/0.05))
+RF1 r1 c1 1k
+CF1 c1 0 10p
+RF2 r2 c2 1k
+CF2 c2 0 10p
+RF3 r3 c3 1k
+CF3 c3 0 10p
+RF4 r4 c4 1k
+CF4 c4 0 10p
+RF5 r5 c5 1k
+CF5 c5 0 10p
+RF6 r6 c6 1k
+CF6 c6 0 10p
+RF7 r7 c7 1k
+CF7 c7 0 10p
+RF8 r8 c8 1k
+CF8 c8 0 10p
+SW1 S1 m1 c1 0 SWMUX
+SW2 S2 m2 c2 0 SWMUX
+SW3 S3 m3 c3 0 SWMUX
+SW4 S4 m4 c4 0 SWMUX
+SW5 S5 m5 c5 0 SWMUX
+SW6 S6 m6 c6 0 SWMUX
+SW7 S7 m7 c7 0 SWMUX
+SW8 S8 m8 c8 0 SWMUX
+RO1 m1 D {RON}
+RO2 m2 D {RON}
+RO3 m3 D {RON}
+RO4 m4 D {RON}
+RO5 m5 D {RON}
+RO6 m6 D {RON}
+RO7 m7 D {RON}
+RO8 m8 D {RON}
+CS1 S1 0 {CSOFF}
+CS2 S2 0 {CSOFF}
+CS3 S3 0 {CSOFF}
+CS4 S4 0 {CSOFF}
+CS5 S5 0 {CSOFF}
+CS6 S6 0 {CSOFF}
+CS7 S7 0 {CSOFF}
+CS8 S8 0 {CSOFF}
+CQ1 r1 D {QINJ/5}
+CQ2 r2 D {QINJ/5}
+CQ3 r3 D {QINJ/5}
+CQ4 r4 D {QINJ/5}
+CQ5 r5 D {QINJ/5}
+CQ6 r6 D {QINJ/5}
+CQ7 r7 D {QINJ/5}
+CQ8 r8 D {QINJ/5}
+IL1 S1 0 {ILK}
+IL2 S2 0 {ILK}
+IL3 S3 0 {ILK}
+IL4 S4 0 {ILK}
+IL5 S5 0 {ILK}
+IL6 S6 0 {ILK}
+IL7 S7 0 {ILK}
+IL8 S8 0 {ILK}
+RL1 S1 0 1G
+RL2 S2 0 1G
+RL3 S3 0 1G
+RL4 S4 0 1G
+RL5 S5 0 1G
+RL6 S6 0 1G
+RL7 S7 0 1G
+RL8 S8 0 1G
+DP1 S1 VDD DESD
+DP2 S2 VDD DESD
+DP3 S3 VDD DESD
+DP4 S4 VDD DESD
+DP5 S5 VDD DESD
+DP6 S6 VDD DESD
+DP7 S7 VDD DESD
+DP8 S8 VDD DESD
+DN1 GND S1 DESD
+DN2 GND S2 DESD
+DN3 GND S3 DESD
+DN4 GND S4 DESD
+DN5 GND S5 DESD
+DN6 GND S6 DESD
+DN7 GND S7 DESD
+DN8 GND S8 DESD
+CD D 0 {CDOFF}
+RD D 0 1G
+RVDD VDD GND 1Meg
+.model SWMUX SW(Ron=10m Roff=1G Vt=2.5 Vh=0.2)
+.model DESD D(Is=1e-15 Rs=10 Cjo=0.1p)
+.ends TMUX_B
+
+* ---------- +5 V board rail (from the buck) with optional motor-PWM ripple and noise ----------
+.subckt PS5 OUT
+B1 n 0 V=V5_NOM+RIP_A*sin(2*pi*RIP_F*time)+V5_NOISE*3.46*white(time*1e6)
+R1 n OUT 10m
+.ends PS5
+
+* ---------- FB101 ferrite (BLM18KG601): DC resistance + ~1 uH + 600 ohm loss at high frequency ----------
+.subckt FERRITE A B
+R1 A x {RFB_DC}
+L1 x B {LFB}
+R2 x B {RFB_HF}
+.ends FERRITE
+
+* ---------- U101 TLV75533P: 3.3 V +- LDO_ERR, finite PSRR, output impedance R + L (damped), noise ----------
+.subckt LDO3V3 IN OUT
+B1 t 0 V=VLDO*(1+LDO_ERR)+(V(IN)-V5_NOM)*pow(10,-LDO_PSRR_DB/20)+LDO_NOISE*3.46*white(time*LDO_NBW)
+R1 t a {LDO_ROUT}
+L1 a b {LDO_L}
+R2 a b {LDO_RD}
+VS b OUT 0
+BIN IN 0 I=max(I(VS),0)+25u
+.ends LDO3V3
+
+* ---------- MCU VDDA + VREF+ load on 3V3_A (constant + ADC switching ripple at the conversion rate) ----------
+.subckt MCULOAD P
+B1 P 0 I=IDDA+IDDA_SW*u(sin(2*pi*time/TCONV_ADC))
+.ends MCULOAD
+
+* ---------- TLV9062 behavioural op-amp (one unit): GBW, slew, 2nd pole, Vos + input-crossover step,
+*            rail swing, open-loop output resistance. For the TI model, set the symbol Value to TLV9062
+*            and add .lib tlv9062.lib ----------
+.subckt OPA_B INP INN VP VN OUT
+BM m 0 V=(V(VP)+V(VN))/2
+BX x 0 V=V(INP)+VOS+VOS_XOVER/(1+exp(-(V(INP)-(V(VP)-OPA_XOVER))/0.05))
+BG m n1 I=min(max(OPA_GM*(V(x)-V(INN)),-OPA_SR*OPA_GM/(2*pi*OPA_GBW)),OPA_SR*OPA_GM/(2*pi*OPA_GBW))
+RP n1 m {OPA_AOL/OPA_GM}
+CC n1 m {OPA_GM/(2*pi*OPA_GBW)}
+DC1 n1 VP DCLMP
+DC2 VN n1 DCLMP
+B2 o1 0 V=V(n1)
+R2 o1 o2 1k
+C2 o2 0 {1/(2*pi*1k*OPA_P2)}
+BO o3 0 V=min(max(V(o2),V(VN)+OPA_VSW),V(VP)-OPA_VSW)
+RO o3 OUT {OPA_ROUT}
+BQ VP VN I=OPA_IQ
+.model DCLMP D(Is=1e-9 N=0.1)
+.ends OPA_B
+
+* ---------- TPD4E05U06 channel: 0.5 pF, leakage, ~6.5 V clamp ----------
+.subckt TVS_CH P
+CE P 0 {CESD}
+IE P 0 {ILK_ESD}
+D1 0 P DTVS
+.model DTVS D(Is=1e-14 Rs=1 BV=6.5 Ibv=1m Cjo=0.1p)
+.ends TVS_CH
+
+* ---------- NTC probe on a twisted-pair cable, with every fault you can switch on ----------
+* RP probe resistance | LEN cable length (m) | OPEN=1 open circuit | SHORT=1 lead-to-lead short (RSHORT)
+* RBAD extra series resistance (bad crimp) | RLEAK shunt across the probe (moisture)
+* FV=1 lead touches the VFAULT rail through RFV | EMI differential pickup in the loop (EMI_DIFF, EMI_F)
+.subckt PROBE TH params: RP=10k LEN=1 OPEN=0 SHORT=0 RBAD=0 RLEAK=1e15 FV=0
+RC1 TH a {RCAB_M*LEN+1m}
+RB a b {RBAD+1m}
+RO b c {1m+OPEN*1e13}
+RN c d {RP}
+RS c d {1e15-SHORT*(1e15-RSHORT)}
+RL c d {RLEAK}
+RC2 d e {RCAB_M*LEN+1m}
+BE e 0 V=EMI_DIFF*sin(2*pi*EMI_F*time)
+CC TH 0 {CCAB_M*LEN+1f}
+RF TH f {1e15-FV*(1e15-RFV)}
+VF f 0 {VFAULT}
+.ends PROBE
+
+* ---------- optional dither (DNP on the board): triangle of DITH_A volts peak at DITH_F into C157 ----------
+.subckt DITHER OUT
+B1 OUT 0 V=DITH_A*(4*abs(time*DITH_F-floor(time*DITH_F+0.5))-1)
+.ends DITHER
+
+* ---------- STM32 ADC input: switch + sampling cap, reset between samples (worst case). KICK=1 to enable ----------
+.subckt ADC_KICK IN
+VK ck 0 PULSE(0 {5*KICK} {TSTART} 1n 1n {TSMP_ADC} {TCONV_ADC})
+VR cr 0 PULSE(0 {5*KICK} {TSTART+TSMP_ADC+2n} 1n 1n {TCONV_ADC-TSMP_ADC-6n} {TCONV_ADC})
+SK IN cs2 ck 0 SWADC
+RK cs2 cs {RSW_ADC}
+CK cs 0 {CSAMP_ADC}
+SR cs 0 cr 0 SWRST
+.model SWADC SW(Ron=1 Roff=1T Vt=2.5 Vh=0)
+.model SWRST SW(Ron=10 Roff=1T Vt=2.5 Vh=0)
+.ends ADC_KICK
+
+.model BAT54S_R9 D(Is=2e-7 Rs=1.6 N=1.04 Cjo=10p M=0.35 BV=30 Ibv=2u Tt=5n)

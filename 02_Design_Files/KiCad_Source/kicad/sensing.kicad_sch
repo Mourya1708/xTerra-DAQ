@@ -1,0 +1,346 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "3b325e9d-3038-5501-81f6-987a6046b475")
+	(paper "A3")
+	(title_block
+		(title "V/I sensing (isolated, referenced to BAT-)")
+		(date "2026-11-30")
+		(rev "E")
+		(company "Inter IIT Xterra DAQ")
+	)
+	(lib_symbols)
+	(text "Three grounds: BAT- (robot power), GND_SENSE (analog island, tied to BAT- only at NT301), GND (MCU side). Only T301 and U306/U307 cross the barrier. Never connect GND_SENSE, +5V_ISO or +1V8_ISO to a main-board net."
+		(exclude_from_sim no)
+		(at 30.48 43.18 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "0264328f-92d6-5d04-a636-d9a46777bf2e")
+	)
+	(text "V/I SENSING  (Rev E + review fixes, merged into xterra_PCB)"
+		(exclude_from_sim no)
+		(at 30.48 30.48 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "626abbf7-8509-5d44-a885-3f07186d1542")
+	)
+	(text "Before layout: pick the 5 mOhm 4-terminal shunt (8 W at 40 A) + footprint, confirm ISO6041HDBQR stock, XO jitter <= 1 ps, REDCUBE PLUG colours (red BAT+, black BAT-, blue LOAD-)."
+		(exclude_from_sim no)
+		(at 30.48 204.47 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "78021f5c-6aed-5869-8350-b62349b48652")
+	)
+	(text "MCU interface = global labels SENSE_* (on U2 in the MCU sheet). Power in from the main board +5V / +3V3 / GND."
+		(exclude_from_sim no)
+		(at 30.48 48.26 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "912b442c-180c-56c3-84b5-6bcb688d0785")
+	)
+	(text "Shunt + divider -> 2x ADA4945-1 (MFB) -> AD4630-20 -> 2x ISO6041 -> MCU SPI.  16.26 / 16.20 ENOB at 200 kHz (Rev E simulation)."
+		(exclude_from_sim no)
+		(at 30.48 38.1 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed3c3d2e-9f56-5154-a2e5-9d8c451b35d2")
+	)
+	(sheet
+		(at 270.51 59.69)
+		(size 90.17 39.37)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "260e9cc7-083f-5524-b6de-369ecfdd0479")
+		(property "Sheetname" "ADC reference clock"
+			(at 270.51 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sense_adc.kicad_sch"
+			(at 270.51 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "xterra_PCB"
+				(path "/f2b6bfe8-4cb5-47de-80fe-4bb217703553/e418b0d5-3f85-4de2-b15b-8df3f34bf5c7"
+					(page "14")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 129.54)
+		(size 90.17 39.37)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "371708c8-15a1-512f-a508-5b25c804f5d1")
+		(property "Sheetname" "Isolation and MCU interface"
+			(at 30.48 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sense_isolation.kicad_sch"
+			(at 30.48 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "xterra_PCB"
+				(path "/f2b6bfe8-4cb5-47de-80fe-4bb217703553/e418b0d5-3f85-4de2-b15b-8df3f34bf5c7"
+					(page "15")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 270.51 129.54)
+		(size 90.17 39.37)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "806c9251-ec52-50cc-b2d5-f489a38c3f6d")
+		(property "Sheetname" "Thermal and fan"
+			(at 270.51 128.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sense_thermal.kicad_sch"
+			(at 270.51 169.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "xterra_PCB"
+				(path "/f2b6bfe8-4cb5-47de-80fe-4bb217703553/e418b0d5-3f85-4de2-b15b-8df3f34bf5c7"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 149.86 129.54)
+		(size 90.17 39.37)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "99fafe78-681c-5778-9fc2-068ad86d9723")
+		(property "Sheetname" "Isolated power"
+			(at 149.86 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sense_power.kicad_sch"
+			(at 149.86 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "xterra_PCB"
+				(path "/f2b6bfe8-4cb5-47de-80fe-4bb217703553/e418b0d5-3f85-4de2-b15b-8df3f34bf5c7"
+					(page "16")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 149.86 59.69)
+		(size 90.17 39.37)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9a7ad63a-5c80-5ede-b019-bd1c18835b82")
+		(property "Sheetname" "Voltage sense"
+			(at 149.86 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sense_voltage.kicad_sch"
+			(at 149.86 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "xterra_PCB"
+				(path "/f2b6bfe8-4cb5-47de-80fe-4bb217703553/e418b0d5-3f85-4de2-b15b-8df3f34bf5c7"
+					(page "13")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 59.69)
+		(size 90.17 39.37)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ebe62ac1-799e-5102-a586-4b01f7447c85")
+		(property "Sheetname" "Current sense"
+			(at 30.48 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sense_current.kicad_sch"
+			(at 30.48 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "xterra_PCB"
+				(path "/f2b6bfe8-4cb5-47de-80fe-4bb217703553/e418b0d5-3f85-4de2-b15b-8df3f34bf5c7"
+					(page "12")
+				)
+			)
+		)
+	)
+)
