@@ -8,7 +8,7 @@ Built by Team 5624 for the xTerra Robotics problem statement at Inter IIT Tech M
 
 A robot's battery, motor drivers and networks each report their own telemetry. This board measures them independently: battery voltage and current, 25 temperatures, two CAN FD buses and Ethernet, all stamped by one clock and streamed to a laptop over a single isolated USB-C cable.
 
-> **Project status:** the design is complete and ready for fabrication, but no board has been built yet. Every figure below comes from calculation or simulation, not from hardware measurement. The firmware is specified in the design report and not yet written.
+> **Project status:** the design is complete and ready for fabrication, but no board has been built yet. Every figure below comes from calculation or simulation, not from hardware measurement. The firmware plan is complete, but firmware source code has not been written.
 
 ## Key figures
 
@@ -40,7 +40,7 @@ Design checks: **0 ERC errors and 0 DRC violations**. The ERC warnings are expla
 
 ## Firmware Architecture (Planned)
 
-No firmware code is submitted per the problem statement. The firmware plan was developed **subsystem by subsystem**—each circuit block designed independently and then merged into a unified guide—targeting the **STM32H7R3Z8Tx (300 MHz)** with a modular, non-blocking C architecture:
+No firmware source code is submitted per the problem statement. The [standalone firmware plan](07_Firmware_Plan/Firmware%20Plan.pdf) was developed **subsystem by subsystem**—each circuit block designed independently and then merged into a unified guide—targeting the **STM32H7R3Z8Tx (300 MHz)** with a modular, non-blocking C architecture:
 
 - **Board pin map (Block 1):** Centralizes pin, clock, and power constants across all subsystems (AD4630-20 SPI link, 25 thermistor internal ADC channels, dual CAN-FD buses, full-duplex Ethernet, 8 AUX/GPIO pins, fan tachometer, and USB/power).
 - **Unified time base:** A shared 64-bit `t_ticks` counter on TIM4 (10 MHz, 100 ns resolution) timestamps every ADC sample and bus frame for cross-channel correlation.
@@ -71,6 +71,7 @@ Then open http://localhost:3000.
 | [04_Calculations](04_Calculations) | Calculations behind the design figures |
 | [05_Simulations_GUI_Enclosure](05_Simulations_GUI_Enclosure) | LTspice, MATLAB and Python simulations, the GUI, and the enclosure |
 | [06_Pitch_Slides](06_Pitch_Slides) | The final presentation (HTML) |
+| [07_Firmware_Plan](07_Firmware_Plan) | Standalone firmware architecture and implementation plan (PDF) |
 
 **New here?** Start with the [design report](01_Design_Report/Design_Report.pdf), then the [schematic PDF](02_Design_Files/Schematic_PDF/xterra_PCB_schematic.pdf).
 
