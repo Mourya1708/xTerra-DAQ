@@ -42,10 +42,10 @@ Design checks: **0 ERC errors and 0 DRC violations**. The ERC warnings are expla
 
 No firmware code is submitted per the problem statement. The firmware plan was developed **subsystem by subsystem**—each circuit block designed independently and then merged into a unified guide—targeting the **STM32H7R3Z8Tx (300 MHz)** with a modular, non-blocking C architecture:
 
-- **Hardware abstraction (`board_pins.h`):** Centralizes pin mappings across all subsystems (AD4630-20 SPI link, 25 thermistor internal ADC channels, dual CAN-FD buses, bidirectional Ethernet, 8 AUX/GPIO pins, fan/tachometer control, and USB/power).
-- **Unified time base:** A shared `t_ticks` counter (100 ns resolution) timestamps every ADC sample and bus frame for cross-channel correlation.
-- **Modular, non-blocking drivers:** Each peripheral driver is designed to run independently with a test/fake mode so blocks can be validated separately before merging into the central loop.
-- **Packetization & transport:** Shared packet helpers frame telemetry from the main loop for real-time streaming over isolated USB 2.0 High-Speed and Ethernet.
+- **Board pin map (Block 1):** Centralizes pin, clock, and power constants across all subsystems (AD4630-20 SPI link, 25 thermistor internal ADC channels, dual CAN-FD buses, full-duplex Ethernet, 8 AUX/GPIO pins, fan tachometer, and USB/power).
+- **Unified time base:** A shared 64-bit `t_ticks` counter on TIM4 (10 MHz, 100 ns resolution) timestamps every ADC sample and bus frame for cross-channel correlation.
+- **Modular, non-blocking lanes:** Each subsystem runs independently with hardware-timed DMA and built-in validation modes (mock USB, synthetic `SET_MODE` streams, and ADC test patterns) before merging into the shared `0xA55A` frame queue.
+- **Packetization & transport:** Frames telemetry into a 360 KiB SRAM ring (spilling to 32 MiB PSRAM during stalls) and streams via 2 × 16 KiB SRAM slabs over isolated USB 2.0 High-Speed (12.78 of 35 MB/s).
 
 ## Desktop application
 
