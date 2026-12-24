@@ -6,7 +6,7 @@ Built by Team 5624 for the xTerra Robotics problem statement at Inter IIT Tech M
 
 ![Top view of the board](docs/images/board_top.png)
 
-A robot's battery, motor drivers and networks each report their own telemetry . This board measures them independently: battery voltage and current, 25 temperatures, two CAN FD buses and Ethernet, all stamped by one clock and streamed to a laptop over a single isolated USB-C cable.
+A robot's battery, motor drivers and networks each report their own telemetry. This board measures them independently: battery voltage and current, 25 temperatures, two CAN FD buses and Ethernet, all stamped by one clock and streamed to a laptop over a single isolated USB-C cable.
 
 > **Project status:** the design is complete and ready for fabrication, but no board has been built yet. Every figure below comes from calculation or simulation, not from hardware measurement. The firmware is specified in the design report and not yet written.
 
@@ -37,6 +37,15 @@ Design checks: **0 ERC errors and 0 DRC violations**. The ERC warnings are expla
 - **Clock made next to the ADC.** The sample clock never crosses an isolator, so isolator jitter cannot affect the measurement.
 - **Thermistors powered only while being read.** Each probe is on for 6 % of the time, which keeps self-heating error under 0.1 °C.
 - **One time base.** An STM32H7R3 stamps every sample and message with a 100 ns tick, so a current spike can be matched to the CAN message that caused it.
+
+## Firmware Architecture (Planned)
+
+No firmware code is submitted per the problem statement. The firmware plan was developed **subsystem by subsystem**—each circuit block designed independently and then merged into a unified guide—targeting the **STM32H7R3Z8Tx (300 MHz)** with a modular, non-blocking C architecture:
+
+- **Hardware abstraction (`board_pins.h`):** Centralizes pin mappings across all subsystems (AD4630-20 SPI link, 25 thermistor internal ADC channels, dual CAN-FD buses, bidirectional Ethernet, 8 AUX/GPIO pins, fan/tachometer control, and USB/power).
+- **Unified time base:** A shared `t_ticks` counter (100 ns resolution) timestamps every ADC sample and bus frame for cross-channel correlation.
+- **Modular, non-blocking drivers:** Each peripheral driver is designed to run independently with a test/fake mode so blocks can be validated separately before merging into the central loop.
+- **Packetization & transport:** Shared packet helpers frame telemetry from the main loop for real-time streaming over isolated USB 2.0 High-Speed and Ethernet.
 
 ## Desktop application
 
