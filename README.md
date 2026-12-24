@@ -6,7 +6,7 @@ Built by Team 5624 for the xTerra Robotics problem statement at Inter IIT Tech M
 
 ![Top view of the board](docs/images/board_top.png)
 
-A robot's battery, motor drivers and networks each report their own telemetry. This board measures them independently: battery voltage and current, 25 temperatures, two CAN FD buses and Ethernet, all stamped by one clock and streamed to a laptop over a single isolated USB-C cable.
+A robot's battery, motor drivers and networks each report their own telemetry . This board measures them independently: battery voltage and current, 25 temperatures, two CAN FD buses and Ethernet, all stamped by one clock and streamed to a laptop over a single isolated USB-C cable.
 
 > **Project status:** the design is complete and ready for fabrication, but no board has been built yet. Every figure below comes from calculation or simulation, not from hardware measurement. The firmware is specified in the design report and not yet written.
 
