@@ -1,6 +1,6 @@
 # xTerra DAQ
 
-**A high-precision multi-channel data acquisition (DAQ) and diagnostic board for robots.**
+**A high precision multi-channel data acquisition (DAQ) and diagnostic board for robots.**
 
 Built by Team 5624 for the xTerra Robotics problem statement at Inter IIT Tech Meet 15.0.
 
