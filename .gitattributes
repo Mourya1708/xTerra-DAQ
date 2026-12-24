@@ -6,4 +6,4 @@
 *.mat binary
 *.raw binary
 05_Simulations_GUI_Enclosure/Enclosure/** linguist-vendored
-02_Design_Files/KiCad_Source/Libraries/** linguist-vendored
+ 02_Design_Files/KiCad_Source/Libraries/** linguist-vendored
