@@ -67,4 +67,4 @@ Then open http://localhost:3000.
 
 ## Tools
 
-KiCad , LTspice, MATLAB, Python, Next.js and TypeScript.
+KiCad 10, LTspice, MATLAB, Python, Next.js and TypeScript.
