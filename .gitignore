@@ -2,6 +2,7 @@
 .DS_Store
 Thumbs.db
 
+
 # KiCad local state
 *.kicad_prl
 *.lck
@@ -9,10 +10,12 @@ fp-info-cache
 *-backups/
 _autosave-*
 
+
 # Node
 node_modules/
 .next/
 *.tsbuildinfo
+
 
 # Python
 __pycache__/
